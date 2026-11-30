@@ -7,6 +7,7 @@ Trang này chứa các bản phát hành của add-in Excel **CBT.QCQS** (file `
 - **Hướng dẫn cài đặt (PDF), file biểu mẫu, Ribbon AutoCAD, ví dụ áp dụng:** [thư mục Google Drive](https://drive.google.com/drive/folders/1Ep2MN64yRrePQJx4vEQdTB4GBcDLxkiZ) (nút *Tải QC/QS Form* trong menu **Hỗ trợ**, nhóm *Phần mềm và hỗ trợ*, tab CBT.QCQS).
 - **[Hướng dẫn tạo nhật ký thi công](HuongDanNhatKy.md)** (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ KCS → Công cụ KCS → *Hướng dẫn tạo nhật ký*).
 - **[Hướng dẫn Tạo hàm, Tạo nhóm](HuongDanTaoHam.md)** cho bảng khối lượng / giá trị nhiều cấp (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ khối lượng → Công cụ KL → *Hướng dẫn tạo hàm, tạo nhóm*).
+- **[Hướng dẫn form Gán mã](HuongDanGanMa.md)**: chọn ô ở đâu thì form liệt kê mã gì, ví dụ lấy dữ liệu biên bản (trong add-in: tab CBT.QCQS → Sheet → Công cụ Sheet → *Hướng dẫn gán mã*).
 - Cập nhật bằng nút **Kiểm tra cập nhật** (tab CBT.QCQS → nhóm Phần mềm và hỗ trợ → **Hỗ trợ**). Add-in không tự kiểm tra, không tự tải.
 
 ---
