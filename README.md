@@ -8,6 +8,7 @@ Trang này chứa các bản phát hành của add-in Excel **CBT.QCQS** (file `
 - **[Hướng dẫn tạo nhật ký thi công](HuongDanNhatKy.md)** (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ KCS → Công cụ KCS → *Hướng dẫn tạo nhật ký*).
 - **[Hướng dẫn Tạo hàm, Tạo nhóm](HuongDanTaoHam.md)** cho bảng khối lượng / giá trị nhiều cấp (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ khối lượng → Công cụ KL → *Hướng dẫn tạo hàm, tạo nhóm*).
 - **[Hướng dẫn form Gán mã](HuongDanGanMa.md)**: chọn ô ở đâu thì form liệt kê mã gì, ví dụ lấy dữ liệu biên bản (trong add-in: tab CBT.QCQS → Sheet → Công cụ Sheet → *Hướng dẫn gán mã*).
+- **[Hướng dẫn lập bảng tiến độ](HuongDanTienDo.md)**: cấu trúc sheet tiến độ, gán mã, tạo tiêu đề thời gian, vẽ biểu đồ công việc / nhân công / ca máy, tô màu (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ KCS → Công cụ KCS → *Hướng dẫn tiến độ*).
 - Cập nhật bằng nút **Kiểm tra cập nhật** (tab CBT.QCQS → nhóm Phần mềm và hỗ trợ → **Hỗ trợ**). Add-in không tự kiểm tra, không tự tải.
 
 ---
