@@ -5,6 +5,7 @@ Trang này chứa các bản phát hành của add-in Excel **CBT.QCQS** (file `
 - Tải bản mới nhất: **[AddinQSQCCBT.xlam](https://github.com/CbTuan/CBT.QCQS/releases/latest/download/AddinQSQCCBT.xlam)** (hoặc trang [Releases → Latest](https://github.com/CbTuan/CBT.QCQS/releases/latest), mục *Assets*).
 - Từ bản **20261122**, tên file add-in **cố định là `AddinQSQCCBT.xlam`**, không còn kèm năm (`AddinQSQCCBT2026.01.xlam` là tên cũ).
 - **Hướng dẫn cài đặt (PDF), file biểu mẫu, Ribbon AutoCAD, ví dụ áp dụng:** [thư mục Google Drive](https://drive.google.com/drive/folders/1Ep2MN64yRrePQJx4vEQdTB4GBcDLxkiZ) (nút *Tải QC/QS Form* trong menu **Hỗ trợ**, nhóm *Phần mềm và hỗ trợ*, tab CBT.QCQS).
+- **[Hướng dẫn tạo nhật ký thi công](HuongDanNhatKy.md)** (có hình minh họa; trong add-in: tab CBT.QCQS → Hồ sơ KCS → Công cụ KCS → *Hướng dẫn tạo nhật ký*).
 - Cập nhật bằng nút **Kiểm tra cập nhật** (tab CBT.QCQS → nhóm Phần mềm và hỗ trợ → **Hỗ trợ**). Add-in không tự kiểm tra, không tự tải.
 
 ---
