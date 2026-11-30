@@ -343,6 +343,14 @@ Nên **chép một sheet mẫu** (vd `XD.List`) rồi sửa, vì đã có sẵn 
 | Cột Nhật ký | Dòng 3 = `NhatKy`, **dòng 1 để trống** |
 | Mốc Start, End… | Bấm **Update sheet** tại sheet đó: add-in tự bổ sung phần cấu trúc còn thiếu |
 
+Gán mã cột ở **dòng 3** (ví dụ cột Nhật ký):
+
+![Gán mã dòng 3](HinhNhatKy/12_GanMa_Dong3.png)
+
+Gán mốc ở **cột A** (ví dụ dòng mốc PhanLoai1):
+
+![Gán mã cột A](HinhNhatKy/13_GanMa_CotA.png)
+
 Cuối cùng, ở `NK.List`: chèn thêm một cột cạnh các cột Nhật ký, dòng 3 = `NhatKy`, dòng 1 = tên sheet mới (chọn bằng Gán mã). Bấm Update sheet tại `NK.List`.
 
 ---
