@@ -175,7 +175,7 @@ Bấm **Tạo tiêu đề thời gian và định dạng các biểu đồ**: gh
 
 ## 7. Lưu ý và lỗi thường gặp
 
-- **Lưu file dạng `.xlsx` / `.xlsm` trước khi bấm "Công việc kế hoạch".** File `.xls` (hoặc vừa Save As từ `.xls` mà chưa đóng mở lại — tiêu đề cửa sổ còn chữ *Compatibility Mode*) không chứa được công thức tô màu kế hoạch, Excel báo lỗi *Run-time error '5'*. Các nút khác vẫn chạy với `.xls`.
+- **Lưu file dạng `.xlsx` / `.xlsm` trước khi bấm "Công việc kế hoạch".** File `.xls` (hoặc vừa Save As từ `.xls` mà chưa đóng mở lại — tiêu đề cửa sổ còn chữ *Compatibility Mode*) không chứa được công thức tô màu kế hoạch: add-in báo "File đang ở dạng .xls (Compatibility Mode)…" và không tô màu (add-in bản trước báo lỗi *Run-time error '5'*). Save As `.xlsx` / `.xlsm`, đóng và mở lại file rồi bấm lại. Các nút khác vẫn chạy với `.xls`.
 - **"Sheet khong co dong cong viec"**: dòng `End` nằm ngay sau `Filter` / `Start` — chèn ít nhất 1 dòng công việc ở giữa.
 - **"Hay kiem tra cac ma tai dong 3"**: thiếu mã bắt buộc (form liệt kê mã thiếu). Gán ở trang **Gán mã** rồi bấm **Refresh**.
 - **"Ngay bat dau ve bieu do khong hop le"**: ô Ngày/Tháng/Năm trống hoặc sai dạng — gõ `ngày/tháng/năm`, vd `1/4/2023`.
