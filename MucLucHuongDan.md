@@ -13,6 +13,7 @@
 
 - [Tạo nhật ký thi công](HuongDanNhatKy.md)
 - [Lập bảng tiến độ](HuongDanTienDo.md)
+- [Cao dòng và ô Hệ số](HuongDanCaoDong.md) — cột CaoDong, cách nhập Hệ số, giữ biên bản vừa trang
 
 ## Hồ sơ khối lượng
 
