@@ -1,0 +1,25 @@
+# Mục lục hướng dẫn add-in CBT.QCQS
+
+> Mở trang này trong Excel: tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Mục lục hướng dẫn**.
+> Bấm vào tên bài để mở; bấm **Back** trên trình duyệt để quay lại mục lục.
+
+## Bắt đầu
+
+- [Cài đặt và cập nhật add-in](README.md)
+- [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) — đọc bài này trước: 3 dòng mã, cột đầu mục, các mốc Start / Title / Filter / End / EndPrint
+- [Form Gán mã](HuongDanGanMa.md) — chọn mã đúng cho ô đang chọn, khỏi gõ sai
+
+## Hồ sơ KCS
+
+- [Tạo nhật ký thi công](HuongDanNhatKy.md)
+- [Lập bảng tiến độ](HuongDanTienDo.md)
+
+## Hồ sơ khối lượng
+
+- [Tạo hàm, tạo nhóm](HuongDanTaoHam.md) — bảng khối lượng / giá trị nhiều cấp
+- [Tính biểu thức](HuongDanTinhBieuThuc.md) — gõ diễn giải, tự ra khối lượng
+
+## Tài liệu khác
+
+- [Thư mục Google Drive](https://drive.google.com/drive/folders/1Ep2MN64yRrePQJx4vEQdTB4GBcDLxkiZ): hướng dẫn cài đặt (PDF), file biểu mẫu, Ribbon AutoCAD, ví dụ áp dụng
+- Video: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ)
