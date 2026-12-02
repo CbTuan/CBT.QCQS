@@ -1,7 +1,7 @@
 # Hướng dẫn hàm tự tạo (TT…)
 
 > Nút mở trang này: tab **CBT.QCQS → nhóm Hồ sơ KCS → Công cụ KCS → Hướng dẫn hàm tự tạo**.
-> Danh sách cú pháp rút gọn: **Phần mềm và hỗ trợ → Hỗ trợ → Hàm tự tạo**.
+> Gán hàm bằng form (chọn hàm, kích đúp lấy ô / vùng, xem trước kết quả): **Công cụ KCS → Gán hàm tự tạo** — xem [mục 10](#10-form-gán-hàm-tự-tạo).
 > Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
 ---
@@ -17,12 +17,13 @@
 - [7. Nhật ký và máy thi công](#7-nhật-ký-và-máy-thi-công)
 - [8. Hàm khác](#8-hàm-khác)
 - [9. Lỗi thường gặp](#9-lỗi-thường-gặp)
+- [10. Form Gán hàm tự tạo](#10-form-gán-hàm-tự-tạo)
 
 ---
 
 ## 1. Hàm tự tạo là gì
 
-Hàm tự tạo là các hàm Excel do add-in viết thêm, tên đều bắt đầu bằng **`TT`** (`TTListGop`, `TTDateLong`…). Dùng như hàm có sẵn: gõ `=TTDateLong(B3;10)` vào ô.
+Hàm tự tạo là các hàm Excel do add-in viết thêm, tên đều bắt đầu bằng **`TT`** (`TTListGop`, `TTDateLong`…). Dùng như hàm có sẵn: gõ `=TTDateLong(B3;10)` vào ô, hoặc dùng form **Gán hàm tự tạo** ([mục 10](#10-form-gán-hàm-tự-tạo)) để khỏi nhớ tham số.
 
 - Hàm **không nằm trong add-in** mà được chép vào chính file của bạn (module `ModuleHamTuTao`). Nhờ vậy, khi gửi file cho người không cài add-in, công thức vẫn tính được.
 - Add-in tự chép hàm vào file khi bạn bấm **Update sheet** hoặc **Update link hàm tự tạo**.
@@ -190,3 +191,43 @@ Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ tr�
 | Mở file hỏi **Update links** / **Security Warning** về liên kết ngoài | Bấm **Update link hàm tự tạo** để xóa đường dẫn add-in cũ trong công thức, lưu file |
 | Kết quả xuống dòng nhưng ô chỉ hiện 1 dòng | Bật **Wrap Text** cho ô, bấm **Cao dòng** |
 | Gửi file cho người không cài add-in, công thức vẫn chạy nhưng bị cảnh báo macro | Bình thường: hàm nằm trong file dạng macro. Người nhận bấm **Enable Content** |
+
+---
+
+## 10. Form Gán hàm tự tạo
+
+Nút **CBT.QCQS → Hồ sơ KCS → Công cụ KCS → Gán hàm tự tạo**. Form để mở trong lúc làm việc trên sheet (vẫn chọn ô được).
+
+![Form Gán hàm tự tạo](HinhHamTuTao/07_FormGanHam.png)
+
+**Hai việc tách riêng:**
+
+| Việc | Cách làm |
+|---|---|
+| **Ô ghi** (ghi vào đâu) | Ô đang chọn lúc mở form. Đổi: chọn ô trên Excel rồi **kích đúp ô Ghi vào**. Chưa chọn hàm thì form lấy luôn hàm của ô đó; đã chọn hàm thì giữ nguyên hàm và tham số |
+| **Lấy hàm** (lấy từ ô nào) | Ô **Hàm trong ô** tự liệt kê các hàm `TT…` của ô đang chọn trên Excel mỗi khi rê chuột vào form (sheet / file bất kỳ). **Chọn một hàm** trong danh sách (hoặc bấm **Lấy**) để nạp hàm đó và tham số của nó. Ô ghi không đổi |
+
+- Mở form khi ô đang chọn có hàm: form nạp luôn hàm đầu tiên của ô, nút **Ghi** thành **Sửa**.
+- Lấy hàm từ sheet khác với ô ghi: địa chỉ tự thêm tên sheet nguồn (vd `Sheet1!B3`) để hàm vẫn trỏ đúng dữ liệu cũ.
+
+**Điền tham số:**
+- Chọn ô / vùng trên Excel rồi **kích đúp** vào ô tham số → lấy địa chỉ (chọn ô gộp → lấy ô đầu).
+- Cố định địa chỉ: bấm vào ô tham số cần đổi (nhãn tô **vàng**), rồi bấm nút **`$Hàng`** (`E$3`), **`$Cột`** (`$E3`) hoặc **`$Cả 2`** (`$E$3`) dưới danh sách hàm. Bấm lại đúng nút đó để bỏ `$`. Nút đổi mọi địa chỉ trong ô tham số (cả vùng `B3:C6`).
+- Ô chữ (ký tự nối, đầu dòng, địa danh…): gõ chữ, **không cần nháy kép**; hoặc chọn gợi ý ở mũi tên xổ xuống.
+- Gõ `=` ở đầu để nhập biểu thức, vd `=CHAR(10)` (xuống dòng), `=ROW()-10`.
+- Tham số có dấu **`*`** là bắt buộc. Rê chuột vào ô tham số: dòng dưới cùng giải thích tham số đó.
+
+Ô bên cạnh **Ghi vào** hiện **lời gọi hàm** (không có dấu `=`), ô **Kết quả** tính thử ngay trên sheet, giống kết quả khi ghi (kể cả tham số dùng `ROW()` / `COLUMN()`: tính theo ô ghi đầu tiên).
+
+| Nút | Tác dụng |
+|---|---|
+| **Ghi** | Ghi `=Hàm(...)` vào ô / vùng ghi (hỏi trước khi ghi đè). Chọn nhiều ô (kể cả nhiều ô gộp) → ghi cho tất cả, địa chỉ tương đối tự chạy theo từng ô như khi copy. File chưa có hàm tự tạo thì tự chép vào |
+| **Sửa** | Nút Ghi đổi thành Sửa khi ô ghi chính là ô đang lấy hàm: chỉ thay **đúng hàm đang chọn** trong công thức, phần còn lại giữ nguyên. Vd sửa `TTDateLong` trong `="Bắt đầu: "&TTTime(B4;10)&TTDateLong(B3;10)` |
+| **Ghi nối &** | Nối `&Hàm(...)` vào **cuối** công thức đang có của ô ghi (1 ô). Ô đang là chữ thường thì chữ đó được giữ: `Ngày` → `="Ngày"&TTDateShort(B3)` |
+| **Hoàn tác** | Trả lại các ô của lần Ghi / Sửa / Ghi nối gần nhất (Excel không tự hoàn tác được thao tác của form) |
+| **Copy** | Chép lời gọi hàm, dán vào thanh công thức khi soạn ô nối nhiều hàm, vd `="Kết thúc: "&TTTime(AI27;10)&TTDateLong(AI28;10)` |
+| **?** | Mở trang này đúng mục của hàm đang chọn |
+
+- Hàm cho kết quả nhiều dòng (`TTListTach1`, `TTXuongDongText`) → form tự bật Wrap Text cho ô ghi.
+- Không ghi được (ô ghi thuộc file add-in, thiếu tham số bắt buộc, sheet khóa…) → hộp thông báo nêu lý do.
+- Kết quả báo `#NAME?` khi file chưa có hàm tự tạo: bấm **Ghi** là tự chép (cần bật Trust access, mục 1).
