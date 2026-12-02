@@ -64,7 +64,7 @@ Nút **CBT.QCQS → Hồ sơ KCS → Công cụ KCS → Gán hàm tự tạo**. 
 
 ## Danh sách hàm
 
-Bấm tên hàm để tới dòng hướng dẫn của hàm đó.
+Bấm tên hàm để tới dòng hướng dẫn của hàm đó. Đọc xong bấm **↑ Về Danh sách hàm** ở cuối mỗi mục, hoặc nút Back của trình duyệt (`Alt + ←`), để quay lại đây.
 
 | Nhóm | Hàm |
 |---|---|
@@ -142,6 +142,8 @@ Dùng để ghi ngày, giờ vào biên bản. Ô dữ liệu còn trống thì 
 - Ngày phải là ngày thật của Excel (gõ `05/12/2026`), từ năm 1981 trở đi.
 - *Số chấm* bỏ trống = không in dòng chấm (ô trống thì kết quả rỗng).
 
+[↑ Về Danh sách hàm](#danh-sách-hàm)
+
 ---
 
 ## 4. Nối chữ
@@ -158,6 +160,8 @@ Dùng để ghi ngày, giờ vào biên bản. Ô dữ liệu còn trống thì 
 `TTNoiText3` hay dùng cho dòng "Vật liệu sử dụng" của nhật ký: 3 vùng phải cùng kích thước (cùng số ô).
 
 Ô kết quả có xuống dòng phải bật **Wrap Text**, rồi bấm **Cao dòng** để dòng giãn đủ chữ (xem [Cao dòng và ô Hệ số](HuongDanCaoDong.md)).
+
+[↑ Về Danh sách hàm](#danh-sách-hàm)
 
 ---
 
@@ -185,6 +189,8 @@ Dùng để ghi ngày, giờ vào biên bản. Ô dữ liệu còn trống thì 
 - Ô dùng `TTListTach1` cần bật **Wrap Text** để thấy xuống dòng; rồi bấm **Cao dòng**.
 - Chuỗi gộp có ký hiệu ngăn cách riêng của add-in: không sửa tay ô gộp, chỉ sửa bảng gốc.
 
+[↑ Về Danh sách hàm](#danh-sách-hàm)
+
 ---
 
 ## 6. Tách chữ, tính khối lượng từ diễn giải
@@ -198,6 +204,8 @@ Dùng để ghi ngày, giờ vào biên bản. Ô dữ liệu còn trống thì 
 
 - `TTHKL` báo bằng chữ khi không tính được: "Biểu thức |…| không hợp lệ!", "Ký tự bắt đầu |…| không tìm thấy!".
 - Muốn cả cột khối lượng tự tính theo diễn giải, dùng nút **Tính biểu thức** (xem [Tính biểu thức](HuongDanTinhBieuThuc.md)).
+
+[↑ Về Danh sách hàm](#danh-sách-hàm)
 
 ---
 
@@ -217,6 +225,8 @@ Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ tr�
 
 `TTMayThiCong`: mỗi ô máy ghi nhiều máy ngăn bằng dấu phẩy; `Máy đào 1,25 m3 (2)` = 2 máy. Dòng chỉ có 1 trong 2 ngày thì coi như bắt đầu = kết thúc. Tên không ghi số lượng thì chỉ ghi tên. Chạy được trên Excel 2010 trở lên (không cần TEXTJOIN / FILTER).
 
+[↑ Về Danh sách hàm](#danh-sách-hàm)
+
 ---
 
 ## 8. Hàm khác
@@ -235,6 +245,8 @@ Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ tr�
 | <a id="ttngaypyc"></a>`TTNgayPYC(Ngày; Giờ; Khoảng lùi)` | Ngày lập phiếu yêu cầu: lùi *Ngày* đi phần nguyên của (*Giờ* + *Khoảng lùi*) / 2400 ngày (giờ dạng `hhmm`, vd 1600 + 1000 → lùi 1 ngày). Ngày trống → `-` |
 | <a id="ttsmall_kata"></a><a id="tttra_bang_kl"></a>`TTsmall_kata`, `TTtra_bang_kl` | Dùng trong bảng thống kê thép của phần mềm Kata |
 | <a id="ttcetablef4"></a><a id="ttze"></a>`TTCeTableF4`, `TTze` | Tra hệ số áp lực gió (bảng tính tải gió) |
+
+[↑ Về Danh sách hàm](#danh-sách-hàm)
 
 ---
 
