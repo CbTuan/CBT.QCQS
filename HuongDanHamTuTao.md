@@ -1,0 +1,192 @@
+# Hướng dẫn hàm tự tạo (TT…)
+
+> Nút mở trang này: tab **CBT.QCQS → nhóm Hồ sơ KCS → Công cụ KCS → Hướng dẫn hàm tự tạo**.
+> Danh sách cú pháp rút gọn: **Phần mềm và hỗ trợ → Hỗ trợ → Hàm tự tạo**.
+> Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
+
+---
+
+## Mục lục
+
+- [1. Hàm tự tạo là gì](#1-hàm-tự-tạo-là-gì)
+- [2. Nút Update link hàm tự tạo và tên hàm cũ](#2-nút-update-link-hàm-tự-tạo-và-tên-hàm-cũ)
+- [3. Ngày, giờ, chữ trống](#3-ngày-giờ-chữ-trống)
+- [4. Nối chữ](#4-nối-chữ)
+- [5. Gộp và tách danh sách](#5-gộp-và-tách-danh-sách)
+- [6. Tách chữ, tính khối lượng từ diễn giải](#6-tách-chữ-tính-khối-lượng-từ-diễn-giải)
+- [7. Nhật ký và máy thi công](#7-nhật-ký-và-máy-thi-công)
+- [8. Hàm khác](#8-hàm-khác)
+- [9. Lỗi thường gặp](#9-lỗi-thường-gặp)
+
+---
+
+## 1. Hàm tự tạo là gì
+
+Hàm tự tạo là các hàm Excel do add-in viết thêm, tên đều bắt đầu bằng **`TT`** (`TTListGop`, `TTDateLong`…). Dùng như hàm có sẵn: gõ `=TTDateLong(B3;10)` vào ô.
+
+- Hàm **không nằm trong add-in** mà được chép vào chính file của bạn (module `ModuleHamTuTao`). Nhờ vậy, khi gửi file cho người không cài add-in, công thức vẫn tính được.
+- Add-in tự chép hàm vào file khi bạn bấm **Update sheet** hoặc **Update link hàm tự tạo**.
+- File phải lưu dạng **`.xlsm`** hoặc **`.xls`** thì hàm mới được giữ lại. File `.xlsx` không chứa được macro: lưu xong, mở lại sẽ báo `#NAME?`.
+- Excel cần bật quyền **File → Options → Trust Center → Trust Center Settings → Macro Settings → Trust access to the VBA project object model** để add-in chép được hàm. Chỉ cần bật 1 lần trên mỗi máy.
+- Dấu ngăn cách tham số theo cài đặt Windows. Máy tiếng Việt dùng dấu `;` (như các ví dụ trong trang này), máy tiếng Anh dùng dấu `,`.
+
+---
+
+## 2. Nút Update link hàm tự tạo và tên hàm cũ
+
+Nút **Update link hàm tự tạo** (tab **CBT.QCQS → Hồ sơ KCS → Công cụ KCS**) sửa các công thức dùng hàm tự tạo trong file đang mở:
+
+1. Xóa phần đường dẫn tới file add-in cũ đứng trước tên hàm, ví dụ `='C:\...\AddinQSQCCBT2025.06.xlam'!TTTime(A1)` thành `=TTTime(A1)`.
+2. Chép bộ hàm mới nhất vào file.
+3. **Đổi tên hàm cũ sang tên `TT`**. Từ tháng 12/2026 mọi hàm tự tạo đều có tiền tố `TT`, các tên cũ được bỏ.
+
+Bấm nút khi: mở file cũ thấy `#NAME?` hoặc hỏi cập nhật liên kết; nhận file từ máy khác; vừa cập nhật add-in. Xong thì **lưu file**.
+
+**Bảng tên cũ → tên mới** (nút tự đổi, bạn không phải sửa tay):
+
+| Tên cũ | Tên mới | Tên cũ | Tên mới |
+|---|---|---|---|
+| `ListGop` | `TTListGop` | `NoiText` | `TTNoiText` |
+| `ListTach` | `TTListTach` | `NoiText2` | `TTNoiText2` |
+| `ListNhatKy` | `TTListNhatKy` | `NoiText3` | `TTNoiText3` |
+| `ListGopMay` | `TTListGopMay` | `XuongDongText` | `TTXuongDongText` |
+| `HTach` | `TTTachText` | `CaoDong` | `TTCaoDong` |
+| `HKL` | `TTHKL` | `STC` | `TTSTC` |
+| `DanhMucText` | `TTText` | `TachSo` | `TTTachSo` |
+| `DanhMucTime` | `TTTime` | `NgayPYC` | `TTNgayPYC` |
+| `DanhMucDate` | `TTDateLong` | `DanhMucDate2` | `TTDateShort` |
+| `noisuy1chieu` | `TTnoisuy1chieu` | `nstt` / `NSTT2` | `TTnstt` / `TTNSTT2` |
+| `small_kata` / `tra_bang_kl` | `TTsmall_kata` / `TTtra_bang_kl` | `CeTableF4` / `ze` | `TTCeTableF4` / `TTze` |
+
+Ba hàm cũ cho kết quả hơi khác sau khi đổi:
+- `DanhMucDate` → `TTDateLong`: ngày, tháng có 2 chữ số (`05` thay vì `5`).
+- `DanhMucDate2` → `TTDateShort`: kết quả là chữ dạng `dd/mm/yyyy`.
+- `TachSo` → `TTTachSo`: hàm cũ bị lỗi luôn ra rỗng, nay ra đúng số.
+
+Nếu hộp báo "Không chép được ModuleHamTuTao" thì bật quyền Trust access (mục 1) rồi bấm lại. Khi chưa chép được hàm, nút **không đổi tên** công thức để tránh lỗi `#NAME?`.
+
+---
+
+## 3. Ngày, giờ, chữ trống
+
+Dùng để ghi ngày, giờ vào biên bản. Ô dữ liệu còn trống thì in ra dòng chấm để điền tay.
+
+![Ví dụ hàm ngày, giờ, chữ](HinhHamTuTao/01_NgayGio.png)
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTDateLong(Ngày; Số chấm)` | `, ngày 05 tháng 12 năm 2026`. Ngày trống → `, ngày.....tháng ..... năm .....` (mỗi chỗ trống *Số chấm* dấu chấm) |
+| `TTDateLong2(Ngày; Số chấm; Địa danh)` | `Bà Rịa, ngày 05 tháng 12 năm 2026`. Không ghi địa danh → `Ngày 05 tháng 12 năm 2026` |
+| `TTDateShort(Ngày; Số chấm)` | `05/12/2026` (dạng chữ). Ngày trống → dòng chấm |
+| `TTTime(Giờ; Số chấm)` | Ô ghi `1430`, `14h30`, `14:30` → `14 giờ 30 phút`. Trống → `.....giờ.....phút` |
+| `TTText(Ô; Số chấm)` | Ô có nội dung → giữ nguyên; trống hoặc 0 → dòng chấm |
+| `TTTachSo(Ô)` | Lấy các chữ số trong ô ghép thành số: `Cọc C25a` → `25` |
+
+- Ngày phải là ngày thật của Excel (gõ `05/12/2026`), từ năm 1981 trở đi.
+- *Số chấm* bỏ trống = không in dòng chấm (ô trống thì kết quả rỗng).
+
+---
+
+## 4. Nối chữ
+
+![Ví dụ hàm nối chữ](HinhHamTuTao/02_NoiChu.png)
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTNoiText(Vùng; Ký tự nối)` | Nối các ô có nội dung trong vùng (trái → phải, trên → dưới), bỏ ô trống |
+| `TTNoiText2(Vùng; Ký tự nối)` | Như `TTNoiText` nhưng **bỏ nội dung trùng** |
+| `TTNoiText3(Vùng tên; Vùng đơn vị; Vùng số lượng; Ký tự nối; Ký tự tách)` | Ghép *tên + số lượng + đơn vị* của từng cột / dòng, rồi nối lại. Số lượng trống hoặc 0 → bỏ; số lượng `x` → chỉ ghi tên. Chữ đầu viết hoa |
+| `TTXuongDongText(Chữ; Ký tự tách; Ký tự đầu dòng)` | Thay mỗi *Ký tự tách* bằng xuống dòng và thêm ký tự đầu dòng (vd `- `) |
+
+`TTNoiText3` hay dùng cho dòng "Vật liệu sử dụng" của nhật ký: 3 vùng phải cùng kích thước (cùng số ô).
+
+Ô kết quả có xuống dòng phải bật **Wrap Text**, rồi bấm **Cao dòng** để dòng giãn đủ chữ (xem [Cao dòng và ô Hệ số](HuongDanCaoDong.md)).
+
+---
+
+## 5. Gộp và tách danh sách
+
+`TTListGop` gói cả một bảng vào **1 ô**; `TTListTach` / `TTListTach1` lấy lại từng phần. Cách này dùng để chuyển danh sách giữa các sheet (danh mục → biên bản, nhật ký → sheet in) chỉ bằng 1 ô.
+
+![Ví dụ gộp và tách danh sách](HinhHamTuTao/03_GopTach.png)
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTListGop(Vùng; Bỏ hàng rỗng)` | Gộp cả vùng thành 1 chuỗi. *Bỏ hàng rỗng* = 1 → bỏ hàng trống hoàn toàn |
+| `TTListTach(Ô gộp; Hàng; Cột)` | Lấy **1 giá trị** ở hàng, cột chỉ định của bảng đã gộp. Không có → rỗng |
+| `TTListTach1(Ô gộp; Cột; Bỏ hàng rỗng; Ký tự đầu dòng)` | Lấy **cả cột** của bảng đã gộp, mỗi hàng thành **1 dòng trong cùng 1 ô** |
+
+**`TTListTach1`** (mới, 12/2026). Không có tham số hàng vì lấy tất cả các hàng:
+
+| Tham số | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| Ô gộp | có | Ô chứa kết quả `TTListGop` |
+| Cột | không, mặc định 1 | Cột cần lấy. Lớn hơn số cột của bảng → kết quả rỗng |
+| Bỏ hàng rỗng | không, mặc định 0 | 0 = giữ dòng trống cho hàng rỗng (thứ tự dòng khớp bảng gốc); 1 = bỏ |
+| Ký tự đầu dòng | không | Thêm vào đầu mỗi dòng, vd `"- "`, `"+ "` |
+
+- Ô dùng `TTListTach1` cần bật **Wrap Text** để thấy xuống dòng; rồi bấm **Cao dòng**.
+- Chuỗi gộp có ký hiệu ngăn cách riêng của add-in: không sửa tay ô gộp, chỉ sửa bảng gốc.
+
+---
+
+## 6. Tách chữ, tính khối lượng từ diễn giải
+
+![Ví dụ tách chữ và khối lượng](HinhHamTuTao/04_TachKhoiLuong.png)
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTTachText(Chữ; Bắt đầu; Kết thúc)` | Lấy phần chữ nằm **sau** *Bắt đầu* và **trước** *Kết thúc*. Bỏ trống *Kết thúc* → lấy tới hết; bỏ trống *Bắt đầu* → lấy từ đầu |
+| `TTHKL(Diễn giải; Bắt đầu; Kết thúc)` | Lấy biểu thức sau *Bắt đầu* rồi **tính ra số**. Không ghi *Kết thúc* → dừng ở dấu `;` `=` `:` đầu tiên. Hiểu `x` là nhân, `:` là chia, dấu phẩy thập phân |
+
+- `TTHKL` báo bằng chữ khi không tính được: "Biểu thức |…| không hợp lệ!", "Ký tự bắt đầu |…| không tìm thấy!".
+- Muốn cả cột khối lượng tự tính theo diễn giải, dùng nút **Tính biểu thức** (xem [Tính biểu thức](HuongDanTinhBieuThuc.md)).
+
+---
+
+## 7. Nhật ký và máy thi công
+
+Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ trợ → Tải QC/QS Form**); thường không phải gõ tay. Cách lập nhật ký: [Tạo nhật ký thi công](HuongDanNhatKy.md).
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTListGhiNhatKy(Ô nhật ký gộp; Ô phân loại gộp; Hàng; Cột; Ký tự đầu dòng)` | Sắp nội dung nhật ký 1 ngày theo phân loại 1 / 2, ra từng dòng của sheet in. *Cột* 1 = nội dung, 2 = mã dòng. Ô phân loại gộp = `TTListGop` của bảng 4 cột (Mã PL1, Tiêu đề PL1, Mã PL2, Tiêu đề PL2). Cột 1 và cột 2 phải cùng dùng hàm này |
+| `TTListNhatKy1(Ô nhật ký gộp; Vùng phân loại; Hàng; Cột; Ký tự đầu dòng)` | Như trên, phân loại là vùng 4 cột (cách cũ) |
+| `TTListNhatKy(Ô nhật ký gộp; Phân loại 1; Phân loại 2; Hàng; Cột; Ký tự đầu dòng)` | Như trên, phân loại 1 và 2 là 2 vùng riêng (cách cũ nhất) |
+| `TTListGopMay(Vùng)` | Nối tên máy trong vùng thành 1 dòng, ngăn bằng dấu phẩy, bỏ ô trống |
+| `TTMayThiCong(Vùng máy; Vùng bắt đầu; Vùng kết thúc; Ngày)` | Liệt kê máy làm trong *Ngày*: lấy các dòng có Bắt đầu ≤ Ngày ≤ Kết thúc, gộp tên trùng, **cộng số lượng** ghi trong ngoặc `(n)` |
+
+![Ví dụ TTMayThiCong](HinhHamTuTao/06_MayThiCong.png)
+
+`TTMayThiCong`: mỗi ô máy ghi nhiều máy ngăn bằng dấu phẩy; `Máy đào 1,25 m3 (2)` = 2 máy. Dòng chỉ có 1 trong 2 ngày thì coi như bắt đầu = kết thúc. Tên không ghi số lượng thì chỉ ghi tên. Chạy được trên Excel 2010 trở lên (không cần TEXTJOIN / FILTER).
+
+---
+
+## 8. Hàm khác
+
+![Ví dụ hàm khác](HinhHamTuTao/05_HamKhac.png)
+
+| Hàm | Tác dụng |
+|---|---|
+| `TTSTC(Số; Font)` | Đọc số thành chữ: `1250000` → `Một triệu, hai trăm năm mươi nghìn đồng.` *Font*: 1 Unicode (mặc định), 2 VNI, 3 TCVN3 |
+| `TTCaoDong(Chữ; Ký tự tách; Số ký tự 1 dòng)` | Ước số dòng chữ (mỗi đoạn ngăn bởi *Ký tự tách* bắt đầu dòng mới, mỗi dòng tối đa *Số ký tự 1 dòng*), trả về `CaoN` với N = **số dòng**. Muốn giãn dòng chính xác, dùng cột CaoDong ghi mã cột (xem [Cao dòng](HuongDanCaoDong.md)) |
+| `TTGiaoCua(Cao cửa; Cao độ đáy cửa; Cao ốp)` | Phần chiều cao cửa nằm dưới cao độ ốp (để trừ diện tích ốp): ốp dưới đáy cửa → 0, ốp trên đỉnh cửa → cả chiều cao cửa |
+| `TTnoisuy1chieu(Giá trị; Vùng X; Vùng Y)` | Nội suy tuyến tính 1 chiều. Vùng X tăng dần; ngoài khoảng → lấy giá trị đầu / cuối |
+| `TTnstt(x; Vùng X; Vùng Y)` | Nội suy tuyến tính 1 chiều (cách khác) |
+| `TTNSTT2(x; Vùng X; y; Vùng Y; Bảng)` | Nội suy 2 chiều trong bảng tra |
+| `TTNgayLV(Ngày; Ngày tham chiếu; Danh sách ngày nghỉ)` | Cộng thêm vào *Ngày* số ngày nghỉ trong danh sách nằm từ *Ngày tham chiếu* tới *Ngày* (và bỏ qua nếu ngày kết quả rơi vào ngày nghỉ) → ngày làm việc tương ứng. Chỉ tính ngày có trong danh sách |
+| `TTNgayPYC(Ngày; Giờ; Khoảng lùi)` | Ngày lập phiếu yêu cầu: lùi *Ngày* đi phần nguyên của (*Giờ* + *Khoảng lùi*) / 2400 ngày (giờ dạng `hhmm`, vd 1600 + 1000 → lùi 1 ngày). Ngày trống → `-` |
+| `TTsmall_kata`, `TTtra_bang_kl` | Dùng trong bảng thống kê thép của phần mềm Kata |
+| `TTCeTableF4`, `TTze` | Tra hệ số áp lực gió (bảng tính tải gió) |
+
+---
+
+## 9. Lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Ô báo `#NAME?` | File chưa có hàm hoặc còn tên hàm cũ / link tới add-in cũ → bấm **Update link hàm tự tạo**, lưu file. File `.xlsx` → **Save As** `.xlsm` rồi bấm lại |
+| Hộp báo "Không chép được ModuleHamTuTao" | Bật **Trust access to the VBA project object model** (mục 1), bấm lại |
+| Mở file hỏi **Update links** / **Security Warning** về liên kết ngoài | Bấm **Update link hàm tự tạo** để xóa đường dẫn add-in cũ trong công thức, lưu file |
+| Kết quả xuống dòng nhưng ô chỉ hiện 1 dòng | Bật **Wrap Text** cho ô, bấm **Cao dòng** |
+| Gửi file cho người không cài add-in, công thức vẫn chạy nhưng bị cảnh báo macro | Bình thường: hàm nằm trong file dạng macro. Người nhận bấm **Enable Content** |
