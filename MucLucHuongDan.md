@@ -14,6 +14,7 @@
 - [Tạo nhật ký thi công](HuongDanNhatKy.md)
 - [Lập bảng tiến độ](HuongDanTienDo.md)
 - [Cao dòng và ô Hệ số](HuongDanCaoDong.md) — cột CaoDong, cách nhập Hệ số, giữ biên bản vừa trang
+- [Hàm tự tạo (TT…)](HuongDanHamTuTao.md) — ngày giờ, nối chữ, gộp / tách danh sách, nhật ký, đọc số; bảng tên cũ → tên mới
 
 ## Hồ sơ khối lượng
 
