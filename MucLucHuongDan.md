@@ -12,6 +12,7 @@
 ## Hồ sơ KCS
 
 - [Tạo nhật ký thi công](HuongDanNhatKy.md)
+- [Nhập máy, thiết bị](HuongDanNhapMay.md) — form 3 khung: danh mục máy, máy đang có trong ô, từ điển máy thi công
 - [Lập bảng tiến độ](HuongDanTienDo.md)
 - [Cao dòng và ô Hệ số](HuongDanCaoDong.md) — cột CaoDong, cách nhập Hệ số, giữ biên bản vừa trang
 - [Hàm tự tạo (TT…)](HuongDanHamTuTao.md) — ngày giờ, nối chữ, gộp / tách danh sách, nhật ký, đọc số; bảng tên cũ → tên mới
