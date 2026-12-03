@@ -15,7 +15,7 @@
 - [Bước 3. Lập danh mục công việc (XD.List, DV.List)](#bước-3-lập-danh-mục-công-việc-xdlist-dvlist)
 - [Bước 4. Khai báo ngày nghỉ (Nghi.List)](#bước-4-khai-báo-ngày-nghỉ-nghilist)
 - [Bước 5. Bảng ngày nhật ký (NK.List) và Update sheet](#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet)
-- [Bước 6. Điền máy thi công tự động (không bắt buộc)](#bước-6-điền-máy-thi-công-tự-động-không-bắt-buộc)
+- [Bước 6. Nhập máy, thiết bị (không bắt buộc)](#bước-6-nhập-máy-thiết-bị-không-bắt-buộc)
 - [Bước 7. Xem và in nhật ký (NK.in)](#bước-7-xem-và-in-nhật-ký-nkin)
 - [Tự lập một danh mục mới](#tự-lập-một-danh-mục-mới)
 - [Câu hỏi thường gặp và lỗi](#câu-hỏi-thường-gặp-và-lỗi)
@@ -282,20 +282,30 @@ Mẹo: ngày nào giống ngày trước thì kéo / chép từ dòng trên.
 
 ---
 
-## Bước 6. Điền máy thi công tự động (không bắt buộc)
+## Bước 6. Nhập máy, thiết bị (không bắt buộc)
 
-Dùng khi muốn add-in gợi ý máy theo nội dung công việc từng ngày (theo định mức TT 38/2026/TT-BXD).
+Ghi máy dùng cho từng công việc ở sheet danh mục; Update sheet đưa máy vào nhật ký đúng ngày làm việc đó.
 
-1. (Không bắt buộc) chèn sheet `TuDienMTC` (QC Form → NHẬT KÝ THI CÔNG) nếu muốn sửa từ khóa cho công trình mình. Không chèn thì add-in dùng từ điển có sẵn.
+**Cột nhập máy:** ở sheet danh mục (`XD.List`, `DV.List`…), một cột có mã dòng 3 `NhapMayThietBi`. Ô PhanLoai1 / PhanLoai2 của cột ghi nhóm cột ngày (ví dụ `ThiCong`). Dòng 1 của cột:
 
-   ![Từ điển máy thi công TuDienMTC](HinhNhatKy/05_TuDienMTC.png)
+- để trống: gõ tay;
+- hoặc ghi **tên sheet danh mục máy** để chọn máy từ danh sách. Sheet ở file khác thì ghi đường dẫn file vào ghi chú (comment) của ô dòng 1.
 
-2. Đứng ở `NK.List` (đã Update), bấm **Hồ sơ KCS → Công cụ KCS → NK máy thi công**.
-3. Trong bảng: xem nội dung từng ngày, lọc theo phân loại, bấm nút điền máy thi công. Tích "chỉ thi công" để chỉ xét việc có phân loại `ThiCong`.
-4. Kết quả ghi vào cột máy thiết bị (chưa có cột thì add-in hỏi chỗ chèn):
-   - ô nhật ký **tô vàng** = chưa khớp hoặc mơ hồ, nên xem lại;
-   - ô máy **tô cam** = lấy theo dòng gần nhất, cần kiểm tra;
-   - việc chưa khớp ghi vào sheet `ChuaKhopMTC`. Thêm từ khóa vào `TuDienMTC` rồi bấm lại.
+Dòng 2 của cột ghi tiêu đề cột tên máy trong sheet danh mục — xem [Chuẩn bị](HuongDanNhapMay.md#1-chuẩn-bị).
+
+**Cách ghi trong ô:** các máy cách nhau dấu phẩy, số lượng trong ngoặc ở cuối tên, có thể kèm đơn vị, nhiều đơn vị nối bằng `+`:
+
+```
+Máy đào 1,25 m3 (2 ca), Đầm dùi 1,5 kW (1,5 giờ + 1), Máy phát điện
+```
+
+Cột tổng hợp `NhatKyMayThietBi` (ở `NK.List`) gộp máy theo ngày và **cộng số lượng theo từng đơn vị**: `Máy đào (2 ca)` + `Máy đào (1 ca)` = `Máy đào (03 ca)`; không ghi đơn vị thì cộng riêng.
+
+**Form Nhập máy, thiết bị** (**Hồ sơ KCS → Công cụ KCS → Nhập máy, thiết bị**): chọn các dòng (ở cột nào cũng được), chọn máy từ sheet danh mục hoặc từ điển máy thi công gợi ý theo tên công việc, sửa số lượng / xóa / đổi tên rồi ghi vào ô cột `NhapMayThietBi` của các dòng đó. Xem [Hướng dẫn form Nhập máy, thiết bị](HuongDanNhapMay.md).
+
+Muốn sửa từ khóa từ điển cho công trình mình: chèn sheet `TuDienMTC` (QC Form → NHẬT KÝ THI CÔNG) vào file rồi sửa. Không chèn thì add-in dùng từ điển có sẵn.
+
+![Từ điển máy thi công TuDienMTC](HinhNhatKy/05_TuDienMTC.png)
 
 ---
 
