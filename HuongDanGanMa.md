@@ -101,6 +101,7 @@ Form có 2 kiểu: **hẹp** (danh sách 1 cột mã) và **rộng** (khi lấy 
 | `TenSheet` | trống | Tên các sheet (chọn sheet in / sheet nguồn cho từng dòng) |
 | `Break` | trống | `Break` (dòng ngắt trang in) |
 | `CaoDong` | trống | Các ô gộp / ô chữ dài trên dòng đó, gợi ý `Hide(…)`, `Cao…` và mục *Tự động*; dấu ✓ = đang có trong ô |
+| `NhapMayThietBi` | tên sheet danh mục máy (dòng 2: tiêu đề cột tên máy của sheet đó) | Dòng **▶ Mở form Nhập máy, thiết bị** (kích đúp để mở form chọn máy, nhập số lượng — xem [Hướng dẫn form Nhập máy, thiết bị](HuongDanNhapMay.md)) và nội dung ô đang chọn |
 | (bất kỳ), dòng là **dòng mốc PhanLoai1 / PhanLoai2** | — | Mã phân loại, lấy từ sheet ghi ở cột `TenSheet` cùng dòng |
 | (bất kỳ), dòng 1 của cột là chữ `TenSheet` | — | Mã dòng 3 của sheet ghi ở cột `TenSheet` gần nhất bên trái, cùng dòng |
 | Các trường hợp khác | — | Các giá trị đang có trong cột — kích đúp để **nhảy tới** dòng có giá trị đó |
