@@ -219,11 +219,11 @@ Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ tr�
 | <a id="ttlistnhatky1"></a>`TTListNhatKy1(Ô nhật ký gộp; Vùng phân loại; Hàng; Cột; Ký tự đầu dòng)` | Như trên, phân loại là vùng 4 cột (cách cũ) |
 | <a id="ttlistnhatky"></a>`TTListNhatKy(Ô nhật ký gộp; Phân loại 1; Phân loại 2; Hàng; Cột; Ký tự đầu dòng)` | Như trên, phân loại 1 và 2 là 2 vùng riêng (cách cũ nhất) |
 | <a id="ttlistgopmay"></a>`TTListGopMay(Vùng)` | Nối tên máy trong vùng thành 1 dòng, ngăn bằng dấu phẩy, bỏ ô trống |
-| <a id="ttmaythicong"></a>`TTMayThiCong(Vùng máy; Vùng bắt đầu; Vùng kết thúc; Ngày)` | Liệt kê máy làm trong *Ngày*: lấy các dòng có Bắt đầu ≤ Ngày ≤ Kết thúc, gộp tên trùng, **cộng số lượng** ghi trong ngoặc `(n)` |
+| <a id="ttmaythicong"></a>`TTMayThiCong(Vùng máy; Vùng bắt đầu; Vùng kết thúc; Ngày)` | Liệt kê máy làm trong *Ngày*: lấy các dòng có Bắt đầu ≤ Ngày ≤ Kết thúc, gộp tên trùng, **cộng số lượng** ghi trong ngoặc, riêng theo từng đơn vị |
 
 ![Ví dụ TTMayThiCong](HinhHamTuTao/06_MayThiCong.png)
 
-`TTMayThiCong`: mỗi ô máy ghi nhiều máy ngăn bằng dấu phẩy; `Máy đào 1,25 m3 (2)` = 2 máy. Dòng chỉ có 1 trong 2 ngày thì coi như bắt đầu = kết thúc. Tên không ghi số lượng thì chỉ ghi tên. Chạy được trên Excel 2010 trở lên (không cần TEXTJOIN / FILTER).
+`TTMayThiCong`: mỗi ô máy ghi nhiều máy ngăn bằng dấu phẩy; `Máy đào 1,25 m3 (2)` = 2 máy. Số lượng có thể kèm đơn vị và nhiều đơn vị nối bằng dấu `+`: `Máy đào (2 ca)` với `Máy đào (1,5 giờ + 1)` cộng thành `Máy đào (02 ca + 1,5 giờ + 01)` (cùng đơn vị thì cộng, không ghi đơn vị là một loại riêng). Dòng chỉ có 1 trong 2 ngày thì coi như bắt đầu = kết thúc. Tên không ghi số lượng thì chỉ ghi tên. Chạy được trên Excel 2010 trở lên (không cần TEXTJOIN / FILTER).
 
 [↑ Về Danh sách hàm](#danh-sách-hàm)
 
