@@ -1,7 +1,7 @@
 # Cấu trúc sheet và Update sheet
 
 > Nút **Update sheet**: tab **CBT.QCQS → nhóm Sheet → Update sheet**.
-> Sheet trong hình là sheet mẫu `HopDong` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**).
+> Sheet trong hình là sheet mẫu `HopDong` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [mục 1](#ten-sheet)).
 > Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
 ---
@@ -29,6 +29,12 @@ Add-in không đoán nội dung sheet theo chữ tiêu đề (vì mỗi đơn v�
 Nhờ các mã này, mọi nút của add-in (Update sheet, Lọc in, In nhiều sheet, Tạo hàm, Cao dòng, Tiến độ, Nhật ký…) chạy được trên **mọi sheet**, kể cả sheet bạn tự lập, miễn là có đủ mã.
 
 Mã là chữ không dấu viết liền (`TenCV`, `Start`, `End`…). Gõ đúng từng chữ, hoặc dùng form **Gán mã** để chọn mã khỏi gõ sai ([Hướng dẫn gán mã](HuongDanGanMa.md)).
+
+<a id="ten-sheet"></a>
+**Tên sheet đặt tùy ý.** Add-in là công cụ để bạn tự tạo bộ mẫu hồ sơ riêng theo yêu cầu từng công trình: tên sheet, tên cột (chữ ở dòng 2), tiêu đề, bố cục, nội dung các sheet mẫu (`HopDong`, `XD.List`, `XD.NTAB`…) chỉ là ví dụ — đổi, thêm, bớt tùy ý. Add-in chỉ cần **mã** đúng chỗ. Hai lưu ý khi đổi tên sheet:
+
+- Sheet đó đang là **sheet nguồn** của sheet khác (tên ghi ở **dòng 1** các cột lấy dữ liệu, cột `TenSheet`, `CanhBaoNghi`…) thì sửa luôn chữ ở dòng 1 các cột đó cho khớp tên mới (dùng **Find & Replace** trong dòng 1), rồi Update sheet. Công thức Excel tự đổi theo, còn chữ ở dòng 1 thì không.
+- Riêng sheet từ điển máy thi công `TuDienMTC` giữ đúng tên (add-in tìm sheet này theo tên).
 
 ---
 
