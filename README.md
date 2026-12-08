@@ -2,6 +2,8 @@
 
 Trang này chứa các bản phát hành của add-in Excel **CBT.QCQS** (file `AddinQSQCCBT.xlam`).
 
+Add-in là công cụ để bạn **tự tạo bộ mẫu hồ sơ riêng** (hồ sơ chất lượng, khối lượng, nhật ký, tiến độ…) theo yêu cầu của từng công trình: tên sheet, tên cột, bố cục các sheet mẫu đều đổi được tùy ý, add-in nhận biết qua mã ở 3 dòng đầu.
+
 - Tải bản mới nhất: **[AddinQSQCCBT.xlam](https://github.com/CbTuan/CBT.QCQS/releases/latest/download/AddinQSQCCBT.xlam)** (hoặc trang [Releases → Latest](https://github.com/CbTuan/CBT.QCQS/releases/latest), mục *Assets*).
 - Từ bản **20261122**, tên file add-in **cố định là `AddinQSQCCBT.xlam`**, không còn kèm năm (`AddinQSQCCBT2026.01.xlam` là tên cũ).
 - **Hướng dẫn cài đặt (PDF), file biểu mẫu, Ribbon AutoCAD, ví dụ áp dụng:** [thư mục Google Drive](https://drive.google.com/drive/folders/1Ep2MN64yRrePQJx4vEQdTB4GBcDLxkiZ) (nút *Tải QC/QS Form* trong menu **Hỗ trợ**, nhóm *Phần mềm và hỗ trợ*, tab CBT.QCQS).
