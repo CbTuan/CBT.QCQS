@@ -93,6 +93,7 @@ Cùng một biên bản, bấm Cao dòng với 3 hệ số:
 
 ---
 
+<a id="giu-vua-trang"></a>
 ## 4. Giữ biên bản vừa trang
 
 Biên bản thường phải nằm gọn 1 trang dù đoạn văn dài ngắn khác nhau. Dùng 3 mốc ở **cột đầu mục**:
