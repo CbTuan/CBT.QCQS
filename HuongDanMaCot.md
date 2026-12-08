@@ -2,7 +2,7 @@
 
 > Mã cột là chữ ghi ở **dòng 3** của mỗi cột (`MaDong`, `LocIn`, `PhanCap`, `CaoDong`…). Add-in đọc mã này để biết cột dùng làm gì.
 > Mở trang này từ Excel: tab **CBT.QCQS → nhóm Sheet → Công cụ Sheet → Hướng dẫn mã cột**, hoặc nút **? Hướng dẫn mã** trên form **Gán mã** (mở thẳng mục của mã đang chọn).
-> Sheet trong hình là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**).
+> Sheet trong hình là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 > Nên đọc trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) · [Form Gán mã](HuongDanGanMa.md). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
 ---
@@ -49,7 +49,7 @@ Danh sách đầy đủ: chọn ô **dòng 3** của một cột trống → **G
 
 Một cột muốn lấy dữ liệu từ sheet khác thì ghi:
 
-- **Dòng 1** = tên **sheet nguồn** (gõ đúng từng chữ). Sheet ở file khác: xem [1.7](#filekhac).
+- **Dòng 1** = tên **sheet nguồn** (gõ đúng từng chữ). Sheet ở file khác: xem [1.7](#filekhac). Tên sheet đặt tùy ý; đổi tên sheet nguồn thì sửa chữ ở dòng 1 cho khớp rồi Update sheet ([Cấu trúc sheet](HuongDanCauTrucSheet.md#ten-sheet)).
 - **Dòng 3** = **mã cột của sheet nguồn** cần lấy (mã dòng 3 bên sheet nguồn), vd `KLHD`, `ThongTin1`, `KLDG.Tong`.
 
 Bấm **Update sheet** (hoặc chọn các cột rồi bấm **Update cột chọn**, nhóm Hồ sơ khối lượng): add-in ghi **công thức** vào cột đó, từ dòng `Start` tới dòng trước `End`. Dòng nào lấy dòng nào của sheet nguồn thì đối chiếu theo **mã dòng**:
