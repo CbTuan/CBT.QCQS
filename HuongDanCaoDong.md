@@ -1,7 +1,7 @@
 # Hướng dẫn Cao dòng và ô Hệ số
 
 > Nút **Cao dòng** và ô **Hệ số**: tab **CBT.QCQS → nhóm Hồ sơ KCS** (cột đầu tiên).
-> Sheet trong hình là sheet mẫu `XD.PYC` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**).
+> Sheet trong hình là sheet mẫu `XD.PYC` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 > Nên đọc trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
 ---
