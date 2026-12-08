@@ -1,7 +1,7 @@
 # Hướng dẫn Tạo hàm, Tạo nhóm (bảng khối lượng / giá trị nhiều cấp)
 
 > Mở form: tab **CBT.QCQS → nhóm Hồ sơ khối lượng → Tạo hàm, Tạo nhóm**.
-> Ví dụ trong trang dùng sheet mẫu `HopDong` (bảng giá hợp đồng) có trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**; chèn vào file bằng **Hồ sơ khối lượng → QS Form**).
+> Ví dụ trong trang dùng sheet mẫu `HopDong` (bảng giá hợp đồng) có trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**; chèn vào file bằng **Hồ sơ khối lượng → QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
 ---
 
