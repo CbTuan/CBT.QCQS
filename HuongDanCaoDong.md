@@ -26,7 +26,7 @@ Cao dòng cũng tự chạy khi bạn bấm **Tăng / Giảm dòng** (chuyển s
 
 ## 2. Cột CaoDong
 
-Sheet cần có một cột mã `CaoDong` ở **dòng 3** (thường là cột B, nằm ngoài vùng in). Mỗi ô của cột này cho biết dòng đó tính cao thế nào:
+Sheet cần có một cột mã `CaoDong` ở **dòng 3** (thường là cột B, nằm **ngoài vùng in** — tức cột không in ra giấy, vì ở bên trái cột `Start`; cột phụ bên phải cột `EndPrint` cũng không in, đặt cột CaoDong ở đó cũng được). Mỗi ô của cột này cho biết dòng đó tính cao thế nào:
 
 ![Cột CaoDong trên sheet XD.PYC](HinhCaoDong/01_XDPYC_CaoDong.png)
 
