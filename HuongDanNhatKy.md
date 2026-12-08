@@ -16,6 +16,7 @@
 - [Bước 4. Khai báo ngày nghỉ (Nghi.List)](#bước-4-khai-báo-ngày-nghỉ-nghilist)
 - [Bước 5. Bảng ngày nhật ký (NK.List) và Update sheet](#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet)
 - [Bước 6. Nhập máy, thiết bị (không bắt buộc)](#bước-6-nhập-máy-thiết-bị-không-bắt-buộc)
+  - [6.1 Tạo cột](#61-tạo-cột-nhập-máy-ở-sheet-danh-mục) · [6.2 Cách ghi](#62-cách-ghi-trong-ô) · [6.3 Vào nhật ký](#63-máy-vào-nhật-ký-thế-nào) · [6.4 Tổng hợp theo ngày](#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi) · [6.5 Form](#65-form-nhập-máy-thiết-bị)
 - [Bước 7. Xem và in nhật ký (NK.in)](#bước-7-xem-và-in-nhật-ký-nkin)
 - [Tự lập một danh mục mới](#tự-lập-một-danh-mục-mới)
 - [Câu hỏi thường gặp và lỗi](#câu-hỏi-thường-gặp-và-lỗi)
@@ -305,28 +306,72 @@ Mẹo: ngày nào giống ngày trước thì kéo / chép từ dòng trên.
 
 ## Bước 6. Nhập máy, thiết bị (không bắt buộc)
 
-Ghi máy dùng cho từng công việc ở sheet danh mục; Update sheet đưa máy vào nhật ký đúng ngày làm việc đó.
+Ghi máy dùng cho từng công việc ở sheet danh mục; Update sheet đưa máy vào nhật ký **đúng những ngày công việc đó có mặt trong nhật ký**, rồi cột tổng hợp ở `NK.List` gộp máy của cả ngày.
 
-**Cột nhập máy:** ở sheet danh mục (`XD.List`, `DV.List`…), một cột có mã dòng 3 `NhapMayThietBi`. Ô PhanLoai1 / PhanLoai2 của cột ghi nhóm cột ngày (ví dụ `ThiCong`). Dòng 1 của cột:
+> Khác với các cột máy của `NK.List` (Bước 5 — gõ số máy theo từng ngày): cột `NhapMayThietBi` ghi máy **theo công việc**, add-in tự rải ra các ngày làm việc. Dùng một trong hai cách, hoặc cả hai.
 
-- để trống: gõ tay;
-- hoặc ghi **tên sheet danh mục máy** để chọn máy từ danh sách. Sheet ở file khác thì ghi đường dẫn file vào ghi chú (comment) của ô dòng 1.
+### 6.1. Tạo cột nhập máy ở sheet danh mục
 
-Dòng 2 của cột ghi tiêu đề cột tên máy trong sheet danh mục — xem [Chuẩn bị](HuongDanNhapMay.md#1-chuẩn-bị).
+1. Ở sheet danh mục (`XD.List`, `DV.List`… — tên sheet đặt tùy ý), chèn một cột cạnh các cột ngày.
+2. Ô dòng 3 của cột: gán mã `NhapMayThietBi` bằng [Gán mã](HuongDanGanMa.md).
+3. Ô dòng 1 của cột:
+   - **để trống** nếu gõ tay;
+   - hoặc ghi **tên sheet danh mục máy** để form Nhập máy cho chọn máy từ danh sách. Sheet nằm ở file khác thì ghi đường dẫn file vào ghi chú (comment) của ô dòng 1. Update sheet không đọc sheet này — nó chỉ dùng khi nhập.
+4. Ô dòng 2 (khi dòng 1 có tên sheet): tiêu đề cột tên máy trong sheet danh mục máy — xem [Chuẩn bị](HuongDanNhapMay.md#1-chuẩn-bị).
+5. Ô ở **dòng mốc PhanLoai1 / PhanLoai2 của chính cột máy**: mã nhóm cột ngày mà máy đi theo, ví dụ `ThiCong` → máy vào nhật ký theo các ngày của nhóm cột ngày `ThiCong`. Cả hai ô trống → theo cặp cột `BatDau` / `KetThuc` chung. Cách gắn mã nhóm cột ngày: xem [3.3. Cột ngày nào được đưa vào nhật ký](#33-cột-ngày-nào-được-đưa-vào-nhật-ký).
 
-**Cách ghi trong ô:** các máy cách nhau dấu phẩy, số lượng trong ngoặc ở cuối tên, có thể kèm đơn vị, nhiều đơn vị nối bằng `+`:
+Công việc có nhiều nhóm ngày (ví dụ ván khuôn và đổ bê tông khác ngày, máy khác nhau) → chèn **mỗi nhóm một cột** `NhapMayThietBi`, mỗi cột ghi mã nhóm của mình ở dòng mốc.
+
+### 6.2. Cách ghi trong ô
+
+Các máy cách nhau dấu phẩy (hoặc chấm phẩy, hoặc xuống dòng trong ô). Số lượng ghi trong ngoặc **ở cuối tên**, có thể kèm đơn vị; nhiều đơn vị nối bằng `+`:
 
 ```
 Máy đào 1,25 m3 (2 ca), Đầm dùi 1,5 kW (1,5 giờ + 1), Máy phát điện
 ```
 
-Cột tổng hợp `NhatKyMayThietBi` (ở `NK.List`) gộp máy theo ngày và **cộng số lượng theo từng đơn vị**: `Máy đào (2 ca)` + `Máy đào (1 ca)` = `Máy đào (03 ca)`; không ghi đơn vị thì cộng riêng.
+| Ghi | Hiểu là |
+|---|---|
+| `Máy trộn 250 l (2)` | 2 máy trộn, không đơn vị |
+| `Máy đào (2 ca + 1,5 giờ)` | 2 ca và 1,5 giờ |
+| `Máy phát điện` | chỉ ghi tên, không số lượng |
+| `Máy bơm (dự phòng)` | trong ngoặc không bắt đầu bằng số → là một phần tên |
 
-**Form Nhập máy, thiết bị** (**Hồ sơ KCS → Công cụ KCS → Nhập máy, thiết bị**): chọn các dòng (ở cột nào cũng được), chọn máy từ sheet danh mục hoặc từ điển máy thi công gợi ý theo tên công việc, sửa số lượng / xóa / đổi tên rồi ghi vào ô cột `NhapMayThietBi` của các dòng đó. Xem [Hướng dẫn form Nhập máy, thiết bị](HuongDanNhapMay.md).
+Số thập phân ghi dấu phẩy như thường (`1,5`). Không cần gõ tay: form Nhập máy (6.5) ghi đúng cách này.
+
+### 6.3. Máy vào nhật ký thế nào
+
+Bấm **Update sheet tại `NK.List`** (như Bước 5). Với mỗi dòng danh mục có máy:
+
+- máy được gắn vào mục nhật ký của **nhóm cột ngày ghi ở dòng mốc của cột máy**, ở mọi ngày mục đó có trong nhật ký;
+- ngày bị `Nghi.List` che (Bước 4) → mục đó không vào nhật ký, máy cũng không;
+- dòng bị đánh dấu ở cột `BoNhatKy` (3.7) → không có mục, máy cũng không, và không bị cảnh báo;
+- cảnh báo trong hộp kết quả Update khi: mã ở dòng mốc của cột máy không khớp nhóm cột ngày nào, hoặc ô có máy mà dòng đó không có ngày của nhóm (ngày trống / ô ngày là chữ).
+
+### 6.4. Cột tổng hợp máy theo ngày (`NhatKyMayThietBi`)
+
+Ở `NK.List` (sheet tổng hợp), một cột có mã dòng 3 `NhatKyMayThietBi`, dòng 1 để trống. Update sheet ghi vào mỗi dòng (mỗi ngày) danh sách máy của tất cả công việc trong ngày đó:
+
+- máy trùng tên (không phân biệt hoa / thường) gộp làm một, giữ thứ tự gặp đầu tiên;
+- **cộng số lượng riêng theo từng đơn vị**; không ghi đơn vị là một loại riêng; số nguyên ghi 2 chữ số:
+
+```
+Máy đào (2 ca)  +  Máy đào (1,5 giờ + 1)   →   Máy đào (02 ca + 1,5 giờ + 01)
+```
+
+- không chỗ nào ghi số lượng → chỉ ghi tên.
+
+Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa ở danh mục. Muốn tính bằng công thức ở chỗ khác: hàm tự tạo `TTMayThiCong(VùngMáy; VùngBắtĐầu; VùngKếtThúc; Ngày)` cho cùng kết quả cho một ngày (xem [Hướng dẫn hàm tự tạo](HuongDanHamTuTao.md)).
+
+### 6.5. Form Nhập máy, thiết bị
+
+**Hồ sơ KCS → Công cụ KCS → Nhập máy, thiết bị**: chọn các dòng (ở cột nào cũng được), chọn máy từ sheet danh mục máy hoặc từ điển máy thi công gợi ý theo tên công việc, sửa số lượng / xóa / đổi tên rồi ghi vào ô cột `NhapMayThietBi` của các dòng đó. Sheet chưa có cột thì khung ở giữa của form báo **"Chưa có mã cột NhapMayThietBi tại dòng 3"** → làm 6.1 trước. Xem [Hướng dẫn form Nhập máy, thiết bị](HuongDanNhapMay.md).
 
 Muốn sửa từ khóa từ điển cho công trình mình: chèn sheet `TuDienMTC` (QC Form → NHẬT KÝ THI CÔNG) vào file rồi sửa. Không chèn thì add-in dùng từ điển có sẵn.
 
 ![Từ điển máy thi công TuDienMTC](HinhNhatKy/05_TuDienMTC.png)
+
+[↑ Về Mục lục](#mục-lục)
 
 ---
 
@@ -400,6 +445,8 @@ Cuối cùng, ở `NK.List`: chèn thêm một cột cạnh các cột Nhật k�
 | Form Gán mã báo "Không áp dụng ô này!" hoặc danh sách trống | Ô đang chọn không thuộc loại có danh sách mã. Kiểm tra dòng 1 của cột (cột Phân loại cần ghi `NK.in`), hoặc bấm **Refresh** sau khi đổi ô |
 | Gán mã cột Phân loại không ra mã | Dòng 1 của cột Phân loại chưa ghi `NK.in`, hoặc file chưa có sheet `NK.in` |
 | Cột Nhật ký của danh mục bị ghi đè | Cột có mã `NhatKy` và dòng 1 trống là cột do add-in ghi, mỗi lần Update ghi lại. Ghi chú tay thì đặt ở cột khác |
+| Máy không có trong nhật ký / cột NhatKyMayThietBi trống | Chưa bấm Update tại NK.List; mã ở dòng mốc của cột `NhapMayThietBi` không khớp nhóm cột ngày (xem cảnh báo của Update); dòng không có ngày của nhóm đó; ngày bị Nghi.List che; dòng bị đánh dấu `BoNhatKy`; NK.List chưa có cột `NhatKyMayThietBi` (6.4) |
+| Số lượng máy không cộng lại | Hai chỗ ghi khác đơn vị (`ca` và `giờ`, hoặc một chỗ không ghi đơn vị) thì cộng riêng; số phải nằm trong ngoặc ở cuối tên (6.2) |
 | Muốn nhật ký bắt đầu từ ngày khởi công | Sửa ô Ngày NK ở dòng đầu của NK.List; các dòng dưới tự tăng |
 
 ---
