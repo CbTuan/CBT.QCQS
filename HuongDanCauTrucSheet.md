@@ -72,6 +72,7 @@ Mã là chữ không dấu viết liền (`TenCV`, `Start`, `End`…). Gõ đún
 
 ---
 
+<a id="cac-moc"></a>
 ## 4. Cột đầu mục và các mốc dòng
 
 Mốc dòng ghi trong cột đầu mục, tại đúng dòng cần đánh dấu:
