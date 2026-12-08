@@ -16,6 +16,7 @@
 - [Lập bảng tiến độ](HuongDanTienDo.md)
 - [Cao dòng và ô Hệ số](HuongDanCaoDong.md) — cột CaoDong, cách nhập Hệ số, giữ biên bản vừa trang
 - [Hàm tự tạo (TT…)](HuongDanHamTuTao.md) — ngày giờ, nối chữ, gộp / tách danh sách, nhật ký, đọc số; bảng tên cũ → tên mới
+- [In nhiều sheet — xuất PDF đúng khổ giấy và lề](HuongDanInNhieuSheet.md) — PDF bị lệch lề, ra khổ Letter thay vì A4
 
 ## Hồ sơ khối lượng
 
