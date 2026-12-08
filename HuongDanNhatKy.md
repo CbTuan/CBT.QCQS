@@ -1,7 +1,7 @@
 # Hướng dẫn tạo nhật ký thi công bằng add-in CBT.QCQS
 
 > Trang này dành cho người **mới làm lần đầu**. Đọc lần lượt từ trên xuống; mỗi bước có hình minh họa, ví dụ và kết quả mong đợi.
-> Các sheet mẫu trong hình có sẵn trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**, đặt cùng thư mục với add-in).
+> Các sheet mẫu trong hình có sẵn trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**, đặt cùng thư mục với add-in). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
 ---
 
