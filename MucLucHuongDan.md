@@ -2,6 +2,7 @@
 
 > Mở trang này trong Excel: tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Mục lục hướng dẫn**.
 > Bấm vào tên bài để mở; bấm **Back** trên trình duyệt để quay lại mục lục.
+> **Chữ trên trang bị đổi lạ** (vd "In many sheet", "ngoài vùng trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch tiếng Việt**, rồi tải lại trang (`Ctrl + F5`).
 >
 > **Add-in là công cụ để bạn tự tạo bộ mẫu hồ sơ riêng** theo yêu cầu của từng công trình, từng chủ đầu tư. Tên sheet, tên cột, bố cục, nội dung trong các sheet mẫu chỉ là ví dụ: **đổi tùy ý**. Add-in nhận biết sheet và cột qua **mã ở 3 dòng đầu và cột đầu mục**, không qua tên sheet hay chữ tiêu đề — mục đích luôn là để người dùng được tự do lập hồ sơ theo cách của mình.
 
