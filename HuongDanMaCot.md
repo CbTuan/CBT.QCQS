@@ -34,10 +34,13 @@
 | `CaoDong` | Cách tính chiều cao từng dòng khi bấm Cao dòng | [4](#caodong) |
 | `Break` | Dòng ngắt trang in | [Gán mã 5.5](HuongDanGanMa.md#break) |
 | `Format`, `AddPic` | Định dạng chữ theo dòng, chèn hình theo đường dẫn | [Gán mã mục 6](HuongDanGanMa.md#cuphap) |
-| `Start`, `EndPrint` (mốc cột), các mốc dòng `Start` / `Title` / `Filter` / `End` | Vùng dữ liệu, vùng in | [Cấu trúc sheet](HuongDanCauTrucSheet.md#cac-moc) |
+| `Start`, `EndPrint` ghi ở **dòng 3** (mốc cột) | `Start` = cột **đầu tiên** của vùng in; `EndPrint` = cột **ngay sau** cột in cuối. Các cột bên phải `EndPrint` là cột phụ, không in ra | [Cấu trúc sheet mục 5](HuongDanCauTrucSheet.md#5-cột-start-cột-endprint-và-cột-phụ) |
+| `Start`, `Title`, `Filter`, `End`, `EndPrint` ghi ở **cột đầu mục** (mốc dòng) | Đánh dấu dòng: `Start` = dòng mở đầu thân sheet; `Title` = dòng đầu tiêu đề bảng; `Filter` = dòng cuối tiêu đề (đặt nút lọc, dữ liệu bắt đầu ngay dòng sau); `End` = ngay dưới dòng dữ liệu cuối; `EndPrint` = ngay dưới dòng in cuối | [Cấu trúc sheet mục 4](HuongDanCauTrucSheet.md#cac-moc) |
 | `NhatKy`, `NhatKys`, `PhanLoai1`, `PhanLoai2`, `NgayNK`, `BoNhatKy`… | Nhật ký thi công | [Tạo nhật ký](HuongDanNhatKy.md) |
 | `NhapMayThietBi`, `NhatKyMayThietBi` | Máy, thiết bị trong nhật ký | [Nhập máy, thiết bị](HuongDanNhapMay.md) |
 | `TenCV`, `BatDau`, `KetThuc`, `NhanCong`, `CaMay`… | Bảng tiến độ | [Tiến độ](HuongDanTienDo.md) |
+
+Bấm tên mục ở cột **Xem** để tới hướng dẫn của mã đó. Đọc xong bấm **↑ Về Danh sách mã** ở cuối mỗi mục, hoặc nút Back của trình duyệt (`Alt + ←`), để quay lại đây.
 
 Danh sách đầy đủ: chọn ô **dòng 3** của một cột trống → **Gán mã**.
 
@@ -70,6 +73,8 @@ Bấm **Update sheet** (hoặc chọn các cột rồi bấm **Update cột ch�
 
 **Dải Title → Filter** (tiêu đề bảng) cũng được lấy: ô có mã thì có công thức, kết quả rỗng thì giữ chữ cũ của ô.
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 <a id="madong"></a>
 ### 1.2. MaDong — đối chiếu theo mã dòng của sheet nguồn
 
@@ -86,6 +91,8 @@ Dùng khi mã để tìm **không nằm ở cột đầu mục** của sheet nà
 - Ô `MaDong` trống → ô lấy dữ liệu cùng dòng để trống.
 - Bên sheet nguồn, mã được tìm ở cột đầu mục. Sheet nguồn có cột `MaDong` mà **dòng 1 trống** thì cột đó làm cột mã thay cột đầu mục.
 - Muốn đối chiếu với **cột khác** của sheet nguồn (vd cột "Mã hiệu"): ghi ở **dòng 2** của cột `MaDong` đúng tên cột đó (tên dòng 2 bên sheet nguồn).
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 <a id="macot"></a>
 <a id="select"></a>
@@ -107,6 +114,8 @@ Các bước gán: chọn ô cột `MaCot` → **Gán mã** → form liệt kê 
 - Ô `MaCot` trống → ô lấy dữ liệu cùng dòng để trống. Tên cột ghi sai → kiểu `LINK =` ra ô trống, các kiểu khác ra `#N/A` (hoặc `0` khi có IFERROR).
 - Dòng `Select`, `Chọn dòng`, `Tăng / Giảm dòng`, `In nhiều sheet` đều đọc mốc này: xem [Cấu trúc sheet](HuongDanCauTrucSheet.md#cac-moc).
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 <a id="link"></a>
 ### 1.4. Link — ô bấm nhảy tới dòng cùng mã ở sheet nguồn
 
@@ -115,6 +124,8 @@ Cột **dòng 1** = sheet nguồn, **dòng 3** = `Link`. Update sheet ghi vào m
 - Chữ hiện trong ô = tên sheet nguồn. Muốn chữ khác (vd "Xem", "→ Diễn giải"): gõ chữ đó vào **dòng 2** của cột `Link`.
 - Mã dòng đối chiếu như [1.1](#11-nguyên-tắc-chung) (cột đầu mục, hoặc cột `MaDong` gần nhất bên trái).
 - Mã không có ở sheet nguồn → ô trống.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 <a id="tensheet"></a>
 ### 1.5. TenSheet — mỗi dòng lấy từ một sheet khác nhau
@@ -126,6 +137,8 @@ Dùng cho bảng tổng hợp nhiều sheet giống cấu trúc (mỗi dòng = m
 3. Update sheet: mỗi dòng lấy dữ liệu từ sheet ghi ở cột neo cùng dòng.
 
 Đối chiếu dòng bên sheet nguồn vẫn theo mã dòng: cột `MaDong` có **dòng 1 = tên sheet thật** (sheet ghi ở cột neo) gần nhất bên trái; không có thì theo cột đầu mục. Chọn ô dưới dòng 3 của cột có dòng 1 = `TenSheet` rồi bấm Gán mã → form liệt kê mã cột của sheet ghi ở cột neo cùng dòng.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 <a id="kieuham"></a>
 ### 1.6. Kiểu công thức: ô "Hàm:" trên Ribbon
@@ -141,6 +154,8 @@ Dùng cho bảng tổng hợp nhiều sheet giống cấu trúc (mỗi dòng = m
 
 Đổi kiểu xong phải bấm **Update sheet** (hoặc **Update cột chọn**) để ghi lại công thức.
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 <a id="filekhac"></a>
 ### 1.7. Sheet nguồn ở file khác
 
@@ -149,6 +164,8 @@ Dùng cho bảng tổng hợp nhiều sheet giống cấu trúc (mỗi dòng = m
 3. **Update sheet** chỉ lấy được khi **file nguồn đang mở**. Muốn add-in tự mở file (chỉ đọc) rồi đóng: chọn các cột cần lấy → **Update cột chọn** (nhóm Hồ sơ khối lượng).
 
 Công thức tới file khác có dạng `'[Tên file.xlsx]Sheet'!…` khi file đang mở và `'D:\Thư mục\[Tên file.xlsx]Sheet'!…` khi file đóng. Đổi chỗ file nguồn → bấm **Chọn file** chọn lại, Update lại.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 ---
 
@@ -177,6 +194,8 @@ Dòng tổng cấp *k* bao **mọi dòng bên dưới, tới dòng kế tiếp c
 - Ô cấp là chữ (vd `A`, `x`) hoặc lỗi thì Tạo hàm coi là dòng chi tiết.
 - Sheet chỉ nên có **1 cột** `PhanCap`.
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 <a id="locin"></a>
 ### 2.2. LocIn — đánh dấu dòng cần in
 
@@ -192,6 +211,8 @@ Cột **dòng 3 = `LocIn`** (tiêu đề thường là "In", ngoài vùng in): g
 - Mã `Filter` ở dòng 3 cũng được Lọc in 1 nhận như cột LocIn.
 - Có **nhiều cột** LocIn: Lọc in 1 và form In dùng cột LocIn **cuối cùng** (bên phải nhất); Tạo lọc in dùng cột của ô đang chọn nếu ô đó thuộc cột LocIn, không thì cột LocIn **đầu tiên**. Nên chỉ để 1 cột.
 - Không có cột LocIn → Lọc in 1 báo "Không tìm thấy ký hiệu LocIn tại dòng 3": chọn ô dòng 3 của 1 cột trống → Gán mã → `LocIn`.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 ---
 
@@ -225,6 +246,8 @@ Cột **dòng 1 trống**, **dòng 2 = số cấp** *N* (vd `4`), **dòng 3 = `M
 
 Mã chỉ khớp giữa hai sheet khi **cả hai có cùng mã đầu mục** (`M13`) và **cùng thứ tự các dòng cấp *N*** dưới mã đó. Thêm / bớt dòng con ở một bên thì sửa bên kia cho giống rồi Update lại.
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 <a id="dlcap"></a>
 ### 3.2. DLCap — lấy dữ liệu theo MaCap
 
@@ -253,6 +276,8 @@ Thứ tự Update sheet: sinh `MaCap` trước rồi mới lấy `DLCap`, nên c
 - File nguồn đang đóng: **Update sheet** ghi chú "chưa open" và không cập nhật; **Update cột chọn** tự mở file chỉ đọc rồi đóng.
 - Cấp chỉ dùng 1 chữ số (1 đến 9).
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 ---
 
 <a id="caodong"></a>
@@ -275,6 +300,8 @@ Chọn ô cột CaoDong → **Gán mã**: form liệt kê các ô gộp trên d�
 
 Chi tiết (ô **Hệ số**, giữ biên bản vừa trang bằng `S-Const` / `Hide` / `E-Const`, lỗi thường gặp): [Hướng dẫn Cao dòng và Hệ số](HuongDanCaoDong.md).
 
+[↑ Về Danh sách mã](#danh-sách-mã)
+
 ---
 
 ## 5. Lỗi thường gặp
@@ -291,6 +318,8 @@ Chi tiết (ô **Hệ số**, giữ biên bản vừa trang bằng `S-Const` / `
 | Cột `MaCap` trống sau Update | Thiếu cột `PhanCap`; dòng 2 của cột MaCap không trùng số cấp ở cột PhanCap; dòng 1 của cột MaCap không trống |
 | Cột `DLCap` không cập nhật | Xem ghi chú ở ô dòng 2 của cột: chưa nhập cấp, file không tồn tại, file chưa mở. Kiểm tra sheet nguồn có cột `DLCap` cùng chữ ở dòng 2 (vd `4.1`) và có cột `MaCap` cùng cấp |
 | Dữ liệu file khác không lấy | File nguồn đang đóng → mở file, hoặc dùng **Update cột chọn**. Đường dẫn trong ghi chú sai → Gán mã → **Chọn file** |
+
+[↑ Về Danh sách mã](#danh-sách-mã)
 
 ---
 
