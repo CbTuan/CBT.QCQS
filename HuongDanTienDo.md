@@ -1,7 +1,7 @@
 # Hướng dẫn lập bảng tiến độ (form Tiến độ)
 
 > Mở form: tab **CBT.QCQS → nhóm Hồ sơ KCS → Tiến độ**.
-> Ví dụ trong trang dùng sheet mẫu `TienDo.CBT` có trong file `AddinQSQCCBTKemTheo.xls` (chèn vào file bằng **Hồ sơ KCS → QC Form → Tiến độ**, hoặc nút **Xem sheet mẫu** trên form).
+> Ví dụ trong trang dùng sheet mẫu `TienDo.CBT` có trong file `AddinQSQCCBTKemTheo.xls` (chèn vào file bằng **Hồ sơ KCS → QC Form → Tiến độ**, hoặc nút **Xem sheet mẫu** trên form). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
 ---
 
