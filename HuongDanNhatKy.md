@@ -63,7 +63,7 @@ Mọi sheet danh mục của add-in có cùng một kiểu cấu trúc. Hiểu c
 | ② | **Cột A (cột đầu mục)** | Các mốc của sheet: `Select` (dòng đang chọn), `PhanLoai1` / `PhanLoai2` (dòng mốc phân loại), `Start`, `Title` (tiêu đề bảng), `Filter` (dòng lọc), `End` (dòng cuối). Mỗi dòng dữ liệu có mã dòng `M13`, `M14`… (công thức `="M"&ROW()`) | Đã có sẵn. Dòng mới chép từ dòng có sẵn sẽ tự có mã |
 | ③ | **Dòng mốc phân loại** (dòng 5–6) | Cho biết **cột ngày nào** được đưa vào nhật ký và thuộc loại việc gì | Gán bằng form Gán mã (xem [Phần 2](#phần-2-form-gán-mã--công-cụ-chọn-mã)) |
 | ④ | **Vùng dữ liệu** | Số biên bản, tên công việc, vị trí, ngày… — phần sẽ in ra | **Bạn gõ** |
-| ⑤ | Cột **Cấp** | Ghi `1`, `2`, `3` ở dòng tiêu đề nhóm (vd "PHẦN CỌC"). Dòng có số cấp **không** đưa vào nhật ký | Bạn gõ ở dòng nhóm |
+| ⑤ | Cột **Cấp** | Ghi `1`, `2`, `3` ở dòng tiêu đề nhóm (vd "PHẦN CỌC"). Dòng nhóm để trống ngày nên không vào nhật ký; muốn bỏ dòng có ngày thì dùng [cột BoNhatKy](#37-bỏ-một-số-dòng-khỏi-nhật-ký-cột-bonhatky) | Bạn gõ ở dòng nhóm |
 | ⑥ | Cột **Phân loại 1 / Phân loại 2** | Loại việc và hạng mục của từng dòng | Gán bằng form Gán mã |
 | ⑦ | Cột **Nhật ký** | Add-in ghi khi Update sheet | **Add-in ghi — không gõ vào đây** |
 
@@ -152,7 +152,7 @@ Bìa `NK.Bia1`, `NK.Bia2` và phần đầu `NK.List`, `NK.in` **tự lấy** t�
 
 - Sheet mẫu có sẵn các dòng ví dụ. Sửa trực tiếp, hoặc xóa đi và thêm dòng của công trình mình.
 - **Thêm dòng:** chọn cả một dòng có sẵn → **Copy** → kích phải ngay dòng muốn chèn → **Insert Copied Cells**. Luôn chèn **giữa dòng `Title`/`Filter` và dòng `End`**. Chép dòng có sẵn để giữ công thức mã dòng ở cột A và định dạng.
-- **Dòng nhóm** (vd "KHỐI CHUNG CƯ", "PHẦN CỌC"): ghi số cấp `1`, `2`, `3` ở cột **Cấp**. Dòng này chỉ để nhóm, không vào nhật ký.
+- **Dòng nhóm** (vd "KHỐI CHUNG CƯ", "PHẦN CỌC"): ghi số cấp `1`, `2`, `3` ở cột **Cấp**, để trống các cột ngày. Dòng này chỉ để nhóm, không vào nhật ký vì không có ngày. Dòng nhóm mà có ngày thì **vẫn vào nhật ký** (từ bản 2026120801) — muốn bỏ thì đánh dấu ở [cột BoNhatKy](#37-bỏ-một-số-dòng-khỏi-nhật-ký-cột-bonhatky).
 
 ### 3.2. Gõ nội dung và ngày
 
@@ -204,13 +204,34 @@ Danh sách mã và tiêu đề in ra nằm trong bảng phân loại bên phải
 |---|---|---|---|---|
 | M15 | Bàn giao mặt bằng thi công, mốc tọa độ | Ngày BĐ 18/01/2024 | `KhoiCong` / `TatCa` | Ngày 18/01: *\* Điều kiện khởi công → + Tất cả các hạng mục → Bàn giao mặt bằng…* |
 | M31 | Ép cọc đài móng gồm: M1, M2… | Thi công 01/02 – 12/02; nghiệm thu 15/02 | trống / `KhoiCC/XD` | Mỗi ngày 01/02 → 12/02 dưới *\* Thi công*; ngày 15/02 dưới *\* Nghiệm thu công việc* |
-| M14 | BBNT KHỞI CÔNG CÔNG TRÌNH (dòng nhóm, Cấp = 2) | — | — | Không xuất hiện |
+| M14 | BBNT KHỞI CÔNG CÔNG TRÌNH (dòng nhóm, Cấp = 2) | — (không có ngày) | — | Không xuất hiện |
 
 ### 3.6. DV.List (vật liệu đầu vào)
 
 Làm giống hệt `XD.List`. Các cột ngày trong mẫu: ngày lấy mẫu (`LMTN`), chứng kiến thí nghiệm (`CKTN`), kết quả thí nghiệm (`KQTN`), nghiệm thu vật liệu đầu vào (`NTDV`).
 
 > Không gõ gì vào cột **Nhật ký** của danh mục: add-in ghi lại cột này mỗi lần Update sheet.
+
+### 3.7. Bỏ một số dòng khỏi nhật ký (cột BoNhatKy)
+
+Dòng nào có ngày hợp lệ ở cột ngày thì add-in đưa vào nhật ký, kể cả dòng nhóm có số ở cột **Cấp**. Muốn một số dòng **không** vào nhật ký mà vẫn giữ ngày trên danh mục, thêm cột **BoNhatKy**:
+
+1. Chèn một cột bên phải cột **EndPrint** (vùng cột phụ, không in ra). Dòng 1 để trống, dòng 2 ghi tiêu đề tùy ý (vd "Bỏ NK").
+2. Chọn ô dòng 3 của cột → **Gán mã** → kích đúp `BoNhatKy`.
+3. Ở các dòng không muốn ghi nhật ký, gõ `x` (hoặc `1`). Ô trống, `0` hoặc `FALSE` = vẫn ghi.
+4. Bấm **Update sheet**.
+
+Ô ở **dòng mốc PhanLoai1 / PhanLoai2 của chính cột BoNhatKy** quyết định bỏ phần nào:
+
+| Dòng mốc của cột BoNhatKy | Dòng đánh `x` bị bỏ |
+|---|---|
+| Cả hai ô trống | **Cả dòng** — mọi cột ngày |
+| PhanLoai1 = `ThiCong` | Chỉ các ngày thi công; ngày nghiệm thu (`NTCV`) vẫn ghi |
+| PhanLoai1 = `NTCV` | Chỉ ngày nghiệm thu |
+
+Mỗi ô dòng mốc ghi **một** mã (gán bằng **Gán mã** như [Ví dụ 2](#phần-2-form-gán-mã--công-cụ-chọn-mã)). Muốn bỏ nhiều nhóm cột ngày riêng rẽ thì **chèn thêm cột BoNhatKy**, mỗi cột một mã.
+
+Ô đánh dấu có thể là công thức, vd `=IF(<ô cột Cấp>>0;"x";"")` để mọi dòng có cấp tự bỏ khỏi nhật ký. Mã ở dòng mốc không khớp cột ngày nào → popup Update sheet cảnh báo.
 
 ---
 
@@ -371,7 +392,7 @@ Cuối cùng, ở `NK.List`: chèn thêm một cột cạnh các cột Nhật k�
 |---|---|
 | Ô báo `#NAME?` trên NK.in hoặc NK.List | File chưa có hàm tự tạo hoặc còn link sang add-in cũ: bấm **Hồ sơ KCS → Công cụ KCS → Update link hàm tự tạo**, rồi lưu file |
 | Nhật ký tổng trống | Chưa bấm Update sheet **tại NK.List**; hoặc dòng 1 cột Nhật ký ghi sai tên sheet nguồn; hoặc danh mục chưa có ngày, chưa có mã ở dòng mốc |
-| Một việc không có trong nhật ký | Kiểm tra: dòng đó có số ở cột **Cấp** (bị xem là dòng nhóm)? Ngày đó có dòng nghỉ trùng phân loại (xem cột Loại nghỉ)? Cột ngày của việc đó có mã ở dòng mốc chưa? |
+| Một việc không có trong nhật ký | Kiểm tra: dòng đó có bị đánh dấu ở cột **BoNhatKy**? Ô ngày có đúng là ngày (không phải chữ)? Ngày đó có dòng nghỉ trùng phân loại (xem cột Loại nghỉ)? Cột ngày của việc đó có mã ở dòng mốc chưa? |
 | Việc in dưới "Chưa phân loại" | Chưa gán Phân loại 1/2 và dòng mốc của cột ngày cũng trống; hoặc mã chưa có trong bảng phân loại của NK.in |
 | Cảnh báo "không tìm thấy cột ngày" | Danh mục không có cột `BatDau` / `KetThuc` ở dòng 3 và cũng không có mã ở dòng mốc PhanLoai1 / PhanLoai2 |
 | Cảnh báo ô ngày sai | Ô ngày đang là chữ (vd gõ `20/1/2024` trên máy định dạng ngày kiểu Mỹ). Gõ lại, hoặc dùng **Xem lịch gán ngày** |
