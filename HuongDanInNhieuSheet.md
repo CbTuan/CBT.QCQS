@@ -40,7 +40,7 @@ Office giao diện tiếng Việt: **Tệp → Tùy chọn → Nâng cao → nh�
 
 Sau khi bỏ chọn, Xuất PDF, In trực tiếp và Print Preview đều giữ đúng khổ giấy, lề và tỷ lệ đã đặt trong Page Setup.
 
-> Bản add-in phát hành sau ngày 08/12/2026 tự tắt tạm tùy chọn này trong lúc **Xuất PDF** (form In và Xuất PDF vùng chọn), xuất xong trả lại như cũ. Vẫn nên bỏ chọn theo các bước trên để in giấy và xuất PDF từ Excel cũng đúng khổ.
+> Từ bản add-in 2026120801, add-in tự tắt tạm tùy chọn này trong lúc **Xuất PDF** (form In và Xuất PDF vùng chọn), xuất xong trả lại như cũ. Vẫn nên bỏ chọn theo các bước trên để in giấy và xuất PDF từ Excel cũng đúng khổ.
 
 [↑ Về Mục lục](#mục-lục)
 
