@@ -44,6 +44,8 @@ Bấm tên mục ở cột **Xem** để tới hướng dẫn của mã đó. Đ
 
 Danh sách đầy đủ: chọn ô **dòng 3** của một cột trống → **Gán mã**.
 
+Các cột mã trong trang này thường đặt **ngoài vùng in**. **Ngoài vùng in** = cột không in ra giấy: nằm **bên trái cột `Start`** (như cột A, B) hoặc **bên phải cột `EndPrint`** (cột phụ) — xem [Cấu trúc sheet mục 5](HuongDanCauTrucSheet.md#5-cột-start-cột-endprint-và-cột-phụ).
+
 ---
 
 ## 1. Lấy dữ liệu từ sheet khác: MaDong, MaCot, Select, Link, TenSheet
@@ -283,7 +285,7 @@ Thứ tự Update sheet: sinh `MaCap` trước rồi mới lấy `DLCap`, nên c
 <a id="caodong"></a>
 ## 4. Cao dòng: CaoDong
 
-Cột **dòng 3 = `CaoDong`** (thường là cột B của biên bản, ngoài vùng in). Nút **Cao dòng** (nhóm Hồ sơ KCS) tính lại chiều cao từng dòng theo ô cột này; Tăng / Giảm dòng và In nhiều sheet cũng tự chạy Cao dòng.
+Cột **dòng 3 = `CaoDong`** (thường là cột B của biên bản — cột nằm bên trái cột `Start` nên không in ra). Nút **Cao dòng** (nhóm Hồ sơ KCS) tính lại chiều cao từng dòng theo ô cột này; Tăng / Giảm dòng và In nhiều sheet cũng tự chạy Cao dòng.
 
 | Ghi trong ô | Ý nghĩa |
 |---|---|
