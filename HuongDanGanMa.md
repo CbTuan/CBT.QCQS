@@ -58,6 +58,7 @@ Form có 2 kiểu: **hẹp** (danh sách 1 cột mã) và **rộng** (khi lấy 
 | **<< / >>** | Thu nhỏ / mở rộng form (xem được cột diễn giải dài) |
 | **Địa chỉ** | Chọn một hoặc nhiều file → ghi đường dẫn các file vào ô đang chọn trở xuống (hỏi trước nếu ô đã có dữ liệu) |
 | **Chọn file** | Chọn 1 file → ghi đường dẫn vào **chú thích (note)** của ô đang chọn — dùng cho dữ liệu ở file khác ([mục 7](#7-lấy-dữ-liệu-từ-file-khác)) |
+| **? Hướng dẫn mã** (dưới danh sách) | Mở trang hướng dẫn của **mã đang chọn** trong danh sách (`MaDong`, `LocIn`, `PhanCap`, `CaoDong`, mốc `Start`…). Mục chọn không phải mã (mã dòng, tên cột…) → mở hướng dẫn của mã dòng 3 của cột đang chọn. Xem [Hướng dẫn mã cột](HuongDanMaCot.md) |
 | **Mở file** | Mở file có đường dẫn ghi trong chú thích của ô |
 | **Cột ghi / Dòng / Type** (form rộng) | Cho biết mã sẽ ghi vào cột, dòng nào và loại danh sách đang hiện |
 | **Sheet nguồn / Tên cột diễn giải sheet nguồn** (form rộng) | Sheet đang lấy danh sách; cột của sheet nguồn dùng làm cột diễn giải (mặc định cột có mã `TenCV`; gõ chữ cột khác để đổi) |
@@ -138,6 +139,7 @@ Cột Phân loại 1 / 2 (dòng 1 = `NK.in`) của `XD.List`, `DV.List`, `Nghi.L
 
 Chọn ô **dòng 3** của cột mới → Gán mã → kích đúp mã cột (`TenCV`, `NgayNK`, `LocIn`…). Cần cột đầu mục thì chọn ô dòng 1 của cột đó → kích đúp `T-T-K`. Sau đó bấm **Update sheet** để add-in bổ sung các mốc còn thiếu.
 
+<a id="break"></a>
 ### 5.5. Ngắt trang in (`Break`)
 
 Gán `Break` cho ô dòng 3 của một cột ngoài vùng in (một lần). Sau đó ở các dòng cần ngắt trang, chọn ô cột đó → Gán mã → kích đúp `Break`.
@@ -150,6 +152,7 @@ Gán `Break` cho ô dòng 3 của một cột ngoài vùng in (một lần). Sau
 
 ---
 
+<a id="cuphap"></a>
 ## 6. Chú thích cú pháp hiện khi chọn ô
 
 Khi gán một trong các mã sau vào **dòng 3**, add-in gắn **chú thích nhập liệu** (Data Validation → Input Message) cho các ô bên dưới của cột. Chọn một ô trong cột là hiện lời nhắc cú pháp:
