@@ -11,7 +11,7 @@
 - [Cài đặt và cập nhật add-in](README.md)
 - [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) — đọc bài này trước: 3 dòng mã, cột đầu mục, các mốc Start / Title / Filter / End / EndPrint
 - [Form Gán mã](HuongDanGanMa.md) — chọn mã đúng cho ô đang chọn, khỏi gõ sai
-- [Mã cột](HuongDanMaCot.md) — MaDong, MaCot, Select, Link, PhanCap, LocIn, MaCap, DLCap, CaoDong: ghi gì, dùng ở đâu
+- [Mã cột](HuongDanMaCot.md) — MaDong, MaCot, Select, Link, PhanCap, LocIn, MaCap, DLCap, CaoDong, Format, AddPic, Break, Page, DuToan, mã Bóc KL / Cắt thép, NhatKys: ghi gì, dùng ở đâu
 
 ## Hồ sơ KCS
 
