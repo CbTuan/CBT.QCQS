@@ -263,7 +263,7 @@ Việc ở danh mục rơi vào ngày nghỉ thì bị bỏ khỏi nhật ký nh
 
 | Ô | Ghi gì |
 |---|---|
-| Dòng 1 | **Tên sheet ngày nghỉ**, vd `Nghi.List` (bắt buộc — để trống thì Update bỏ qua cột và báo "dòng 1 chưa ghi tên sheet ngày nghỉ") |
+| Dòng 1 | **Tên sheet ngày nghỉ**, vd `Nghi.List` (bắt buộc) |
 | Dòng 3 | `CanhBaoNghi` |
 | Dòng mốc `PhanLoai1` / `PhanLoai2` | Không bắt buộc: ghi mã để chỉ kiểm việc thuộc phân loại đó |
 
@@ -276,6 +276,8 @@ Update `Nghi.List` trước, rồi Update sheet danh mục. Mỗi dòng trùng n
 | Không màu | Không trùng |
 
 Ô tiêu đề (dòng 2) của cột có ghi chú tổng, vd *"11 dòng trùng ngày nghỉ, trong đó 1 dòng mất nhật ký (ô đầu: X45)."*; hộp kết quả Update cũng báo số dòng mất nhật ký. Add-in chỉ tô ô của cột `CanhBaoNghi`, không đụng màu các cột khác.
+
+Cột không kiểm được thì Update **xóa nội dung và màu cũ** của cột (để không còn cảnh báo cũ gây hiểu nhầm) và ghi lý do ở ghi chú ô tiêu đề, bắt đầu bằng "Chưa cập nhật:": dòng 1 chưa ghi tên sheet ngày nghỉ; không tìm thấy sheet ghi ở dòng 1; sheet đó không có cột `NghiLam` (Update sheet ngày nghỉ trước); danh mục không có cột ngày. `Nghi.List` không còn đợt nghỉ nào → cột trống, ghi chú "Không có dòng trùng ngày nghỉ."
 
 ---
 
