@@ -136,7 +136,7 @@ Máy đào 1,25 m3 (2 ca), Đầm dùi 1,5 kW (1,5 giờ + 1), Máy phát điệ
 | "Sheet … không theo quy ước cấu trúc" | Sheet danh mục thiếu 3 dòng đầu `TenSheet` / `TieuDe` / `KyHieu` — bấm Update sheet ở sheet đó |
 | Khung phía bên trái hiện sai cột (ghi chú, đơn vị… thay cho tên máy) | Chọn lại ô **Tên máy** dưới khung phía bên trái |
 | Không có đơn vị / đơn vị sai | Cột bên phải cột tên không phải cột đơn vị — chọn ở ô **Đơn vị**, hoặc đặt mã `DonViMayTB` ở dòng 3 cột đơn vị của sheet danh mục |
-| "Sheet … không có cột mã dòng 3 NhapMayThietBi" | Gán mã `NhapMayThietBi` ở dòng 3 cột máy |
+| "Sheet … không có cột mã dòng 3 NhapMayThietBi", hoặc tên khung ở giữa ghi "Chưa có mã cột NhapMayThietBi tại dòng 3" | Sheet chưa có cột để ghi máy — gán mã `NhapMayThietBi` ở dòng 3 cột máy (Gán mã), rồi bấm **Lấy dòng đang chọn** |
 | Nút **Lấy dòng đang chọn** màu vàng | Vùng chọn trên Excel đã đổi — bấm nút để làm tiếp với các dòng mới |
 | Khung phía bên phải trống | Sheet không có cột `TenCV`, hoặc tên công việc không khớp từ điển — tích **Tất cả** để chọn máy |
 | "Không ghi được ô … (sheet khóa?)" | Bỏ bảo vệ sheet (Review → Unprotect Sheet) |
