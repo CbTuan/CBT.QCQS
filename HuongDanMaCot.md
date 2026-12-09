@@ -490,8 +490,8 @@ Nhờ vậy một sheet có nhiều cột tổng hợp cho từng loại hồ s�
 
 *① `NhatKys` không ghi mã ở 2 dòng PhanLoai → nhật ký tổng của mọi việc. ② Cột `NhatKys` có `ThiCong` / `KhoiCC/XD` → chỉ việc thi công của khối CC/XD. ③ Chỉ ghi `HaTang` ở dòng PhanLoai2 → mọi loại việc của hạ tầng. ④ `NhatKyMayThietBi` có cùng mã lọc như ② → máy của các việc đó. Hình chỉ ghi gọn `[PL1/PL2] nội dung` cho dễ đọc; trong ô thật là chuỗi đầy đủ add-in dùng.*
 
-- Cột có lọc: Update ghi **ghi chú** vào ô mã ở dòng PhanLoai (rê chuột lên ô có tam giác đỏ): số mục đã tổng hợp và số ngày có mục, để kiểm tra mã lọc có đúng không. Ra 0 mục → xem lại chính tả mã so với cột PhanLoai ở danh mục.
-- Cột `NhatKyMayThietBi` ghi 2 số: số mục **có ghi máy** (và số ngày có máy) trong tổng số mục khớp mã, vd *"Đã tổng hợp máy của 45 mục (45 ngày), trong 104 mục khớp PhanLoai1 = ThiCong…"*. Cột trống mà ghi chú báo *"Các mục khớp mã không ghi máy"* là đúng: mã lọc đúng nhưng các việc đó không nhập máy (vd nghiệm thu). Mục ngày nghỉ không ghi phân loại nên được tính vào số mục khớp của mọi mã.
+- Cột có lọc: Update ghi **ghi chú** vào ô mã ở dòng PhanLoai (rê chuột lên ô có tam giác đỏ): số mục công việc đã tổng hợp và số ngày có mục, để kiểm tra mã lọc có đúng không (mục ngày nghỉ áp cho mọi mã nên không đếm). Ra 0 mục → ghi chú nhắc "Xem lại chính tả mã": so mã với cột PhanLoai ở danh mục.
+- Cột `NhatKyMayThietBi` ghi 2 số: số mục **có ghi máy** (và số ngày có máy) trong tổng số mục khớp mã, vd *"Đã tổng hợp máy của 45 mục (45 ngày), trong 99 mục công việc khớp PhanLoai1 = ThiCong…"*. Cột trống mà ghi chú báo *"Các mục khớp mã không ghi máy"* là đúng: mã lọc đúng nhưng các việc đó không nhập máy (vd nghiệm thu).
 - Mã `NhatKys`, `NhatKyMayThietBi` **không lấy dữ liệu từ sheet khác**: ghi tên sheet ở dòng 1 thì Update bỏ qua cột (giống `PhanLoai1`).
 - Cột `LoaiNghi` (dòng 1 trống) ghi loại nghỉ của ngày cùng lúc với `NhatKys` — xem [Tạo nhật ký Bước 5](HuongDanNhatKy.md#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet).
 
