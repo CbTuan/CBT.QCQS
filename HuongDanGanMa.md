@@ -142,7 +142,7 @@ Chọn ô **dòng 3** của cột mới → Gán mã → kích đúp mã cột (
 <a id="break"></a>
 ### 5.5. Ngắt trang in (`Break`)
 
-Gán `Break` cho ô dòng 3 của một cột ngoài vùng in (một lần). Sau đó ở các dòng cần ngắt trang, chọn ô cột đó → Gán mã → kích đúp `Break`.
+Gán `Break` cho ô dòng 3 của một cột ngoài vùng in (một lần). Sau đó ở các dòng cần ngắt trang, chọn ô cột đó → Gán mã → kích đúp `Break`. Cách hoạt động: [Mã cột 5.3](HuongDanMaCot.md#break).
 
 ### 5.6. Cột cao dòng (`CaoDong`)
 
@@ -164,6 +164,8 @@ Khi gán một trong các mã sau vào **dòng 3**, add-in gắn **chú thích n
 | `AddPic` | `C5:I23+N8+CC+45`: `C5:I23` vùng dán hình; `N8` ô chứa đường dẫn hình; `CC` vị trí (`TL`, `TC`, `TR`, `CL`, `CC`, `CR`, `BL`, `BC`, `BR`, `F`); `45` góc xoay |
 | `CaoDong` | Ghi cột bắt đầu của các ô gộp, cách nhau `;`. `Hide(C)` ẩn dòng khi ô cột C trống, vd `Hide(C);G;T`. `Cao20` cao cố định 20 |
 | `Break` | Ghi `Break` tại các dòng cần ngắt trang in |
+
+Cách viết đầy đủ, ví dụ và hình: [Mã cột mục 5](HuongDanMaCot.md#5-định-dạng-hình-ngắt-trang-số-trang-format-addpic-break-page-pages) (`Format`, `AddPic`, `Break`), [mục 4](HuongDanMaCot.md#caodong) (`CaoDong`).
 
 ---
 
