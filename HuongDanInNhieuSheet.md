@@ -52,7 +52,7 @@ Sheet biên bản (vd `XD.NTAB`) có cột **Select** ở dòng 3 với dòng 1 
 
 - Dòng tiêu đề nhóm ("PHẦN CỌC", "TẦNG HẦM + TẦNG 1"…) để trống cột TenSheet hoặc LocIn → không in.
 - Ô TenSheet có thể là công thức (vd chọn biên bản theo loại công việc).
-- Thiếu mã `LocIn` hoặc `TenSheet` ở dòng 3 thì form In báo lỗi: chọn ô dòng 3 → **Gán mã** → chọn mã.
+- Thiếu mã `LocIn` hoặc `TenSheet` ở dòng 3 thì form In vẫn mở nhưng không có dòng in; dòng hướng dẫn cuối form báo chữ đỏ cột còn thiếu. Mở sheet danh mục rồi bấm **Toàn bộ**, hoặc chọn ô dòng 3 → **Gán mã** → chọn mã.
 
 [↑ Về Mục lục](#mục-lục)
 
