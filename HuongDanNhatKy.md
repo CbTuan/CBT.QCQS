@@ -300,6 +300,8 @@ Mẹo: ngày nào giống ngày trước thì kéo / chép từ dòng trên.
 
 ![NK.List – các cột add-in ghi](HinhNhatKy/03b_NKList_phai.png)
 
+Muốn thêm cột nhật ký riêng cho từng loại hồ sơ (chỉ việc nghiệm thu, chỉ hạ tầng…): chèn cột mã `NhatKys`, ghi mã lọc ở 2 dòng PhanLoai của cột — xem [Mã cột mục 8](HuongDanMaCot.md#nhatkys).
+
 > Sửa danh mục hay ngày nghỉ xong, **chỉ cần bấm Update sheet tại NK.List**. Không phải vào từng danh mục để Update.
 
 ---
@@ -361,7 +363,7 @@ Máy đào (2 ca)  +  Máy đào (1,5 giờ + 1)   →   Máy đào (02 ca + 1,5
 
 - không chỗ nào ghi số lượng → chỉ ghi tên.
 
-Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa ở danh mục. Muốn tính bằng công thức ở chỗ khác: hàm tự tạo `TTMayThiCong(VùngMáy; VùngBắtĐầu; VùngKếtThúc; Ngày)` cho cùng kết quả cho một ngày (xem [Hướng dẫn hàm tự tạo](HuongDanHamTuTao.md)).
+Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa ở danh mục. Ghi mã ở 2 dòng PhanLoai của cột thì chỉ gộp máy của các việc khớp mã, như cột `NhatKys` ([Mã cột mục 8](HuongDanMaCot.md#nhatkys)). Muốn tính bằng công thức ở chỗ khác: hàm tự tạo `TTMayThiCong(VùngMáy; VùngBắtĐầu; VùngKếtThúc; Ngày)` cho cùng kết quả cho một ngày (xem [Hướng dẫn hàm tự tạo](HuongDanHamTuTao.md)).
 
 ### 6.5. Form Nhập máy, thiết bị
 
