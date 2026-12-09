@@ -14,6 +14,7 @@
 - [Bước 2. Thông tin dự án và bìa nhật ký](#bước-2-thông-tin-dự-án-và-bìa-nhật-ký)
 - [Bước 3. Lập danh mục công việc (XD.List, DV.List)](#bước-3-lập-danh-mục-công-việc-xdlist-dvlist)
 - [Bước 4. Khai báo ngày nghỉ (Nghi.List)](#bước-4-khai-báo-ngày-nghỉ-nghilist)
+  - [4.1 Kiểm tra việc gán trùng ngày nghỉ (CanhBaoNghi)](#41-kiểm-tra-việc-gán-trùng-ngày-nghỉ-cột-canhbaonghi)
 - [Bước 5. Bảng ngày nhật ký (NK.List) và Update sheet](#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet)
 - [Bước 6. Nhập máy, thiết bị (không bắt buộc)](#bước-6-nhập-máy-thiết-bị-không-bắt-buộc)
   - [6.1 Tạo cột](#61-tạo-cột-nhập-máy-ở-sheet-danh-mục) · [6.2 Cách ghi](#62-cách-ghi-trong-ô) · [6.3 Vào nhật ký](#63-máy-vào-nhật-ký-thế-nào) · [6.4 Tổng hợp theo ngày](#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi) · [6.5 Form](#65-form-nhập-máy-thiết-bị)
@@ -255,6 +256,26 @@ Ba ví dụ:
 | Nghỉ Tết 26/01 – 03/02 | trống | trống | Các ngày đó không có việc nào; nhật ký ghi "Nghỉ tết Nguyên đán" |
 | Mưa lớn, hạ tầng không làm được | trống | `HaTang` | Chỉ các việc hạ tầng bị bỏ; việc khác vẫn ghi |
 | Phần xây dựng khối chung cư dừng thi công | `ThiCong` | `KhoiCC/XD` | Chỉ bỏ việc thi công khối chung cư phần xây dựng; nghiệm thu vẫn ghi |
+
+### 4.1. Kiểm tra việc gán trùng ngày nghỉ (cột `CanhBaoNghi`)
+
+Việc ở danh mục rơi vào ngày nghỉ thì bị bỏ khỏi nhật ký những ngày đó. Để biết dòng nào bị ảnh hưởng, thêm vào sheet danh mục (`XD.List`, `DV.List`…) một cột:
+
+| Ô | Ghi gì |
+|---|---|
+| Dòng 1 | **Tên sheet ngày nghỉ**, vd `Nghi.List` (bắt buộc — để trống thì Update bỏ qua cột và báo "dòng 1 chưa ghi tên sheet ngày nghỉ") |
+| Dòng 3 | `CanhBaoNghi` |
+| Dòng mốc `PhanLoai1` / `PhanLoai2` | Không bắt buộc: ghi mã để chỉ kiểm việc thuộc phân loại đó |
+
+Update `Nghi.List` trước, rồi Update sheet danh mục. Mỗi dòng trùng ngày nghỉ được ghi các đợt nghỉ trùng (vd `2024-01-26->2024-02-03 Nghỉ tết Nguyên đán`) và tô nền ô của cột:
+
+| Màu | Ý nghĩa |
+|---|---|
+| **Đỏ**, ô bắt đầu bằng `[MẤT NK]` | Mọi ngày của dòng đều là ngày nghỉ → việc này **không có trong nhật ký** ngày nào. Sửa ngày làm việc hoặc ngày nghỉ |
+| **Vàng** | Trùng một phần → nhật ký chỉ thiếu những ngày nghỉ, các ngày khác vẫn có |
+| Không màu | Không trùng |
+
+Ô tiêu đề (dòng 2) của cột có ghi chú tổng, vd *"11 dòng trùng ngày nghỉ, trong đó 1 dòng mất nhật ký (ô đầu: X45)."*; hộp kết quả Update cũng báo số dòng mất nhật ký. Add-in chỉ tô ô của cột `CanhBaoNghi`, không đụng màu các cột khác.
 
 ---
 
