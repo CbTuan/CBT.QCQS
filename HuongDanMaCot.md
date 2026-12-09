@@ -14,7 +14,11 @@
 - [2. Phân cấp và lọc in: PhanCap, LocIn](#2-phân-cấp-và-lọc-in-phancap-locin)
 - [3. Lấy dữ liệu theo cấp: MaCap, DLCap](#3-lấy-dữ-liệu-theo-cấp-macap-dlcap)
 - [4. Cao dòng: CaoDong](#4-cao-dòng-caodong)
-- [5. Lỗi thường gặp](#5-lỗi-thường-gặp)
+- [5. Định dạng, hình, ngắt trang, số trang: Format, AddPic, Break, Page, Pages](#5-định-dạng-hình-ngắt-trang-số-trang-format-addpic-break-page-pages)
+- [6. Diễn giải khối lượng: DuToanX](#6-diễn-giải-khối-lượng-dutoanx)
+- [7. Mã cho nút Bóc K.Lượng 2 và Cắt thép](#7-mã-cho-nút-bóc-klượng-2-và-cắt-thép)
+- [8. Nhật ký tổng: NhatKys, NhatKyMayThietBi](#8-nhật-ký-tổng-nhatkys-nhatkymaythietbi)
+- [9. Lỗi thường gặp](#9-lỗi-thường-gặp)
 
 ---
 
@@ -32,12 +36,19 @@
 | `MaCap` | Mã tự sinh cho các dòng cùng cấp, để đối chiếu giữa hai bảng | [3.1](#macap) |
 | `DLCap` | Lấy dữ liệu theo `MaCap` từ sheet (hoặc file) khác | [3.2](#dlcap) |
 | `CaoDong` | Cách tính chiều cao từng dòng khi bấm Cao dòng | [4](#caodong) |
-| `Break` | Dòng ngắt trang in | [Gán mã 5.5](HuongDanGanMa.md#break) |
-| `Format`, `AddPic` | Định dạng chữ theo dòng, chèn hình theo đường dẫn | [Gán mã mục 6](HuongDanGanMa.md#cuphap) |
+| `Format` | Đậm / nghiêng / gạch chân / thụt lề chữ theo từng dòng | [5.1](#format) |
+| `AddPic` | Chèn hình theo đường dẫn ghi trong ô | [5.2](#addpic) |
+| `Break` | Dòng bắt đầu trang in mới | [5.3](#break) |
+| `Page`, `Pages` | Số trang của từng dòng; nối số trang lấy từ các sheet khác | [5.4](#page) |
+| `DuToanD: F*G…` | Ghi chuỗi diễn giải khối lượng để chép sang phần mềm dự toán | [6](#dutoan) |
+| `STT`, `TenCV`, `DonVi`, `SLCK`, `SL1CK`, `Dai`, `Rong`, `Cao`, `DienTich`, `KLR`, `HeSo`, `KhoiLuong`, `Handle` | Cột của nút **Bóc K.Lượng 2** (AutoCAD) | [7](#cad) |
+| `SoHieu`, `DuongKinh`, `ChieuDai`, `SoLuong`, `ToHopCat` | Cột của nút **Cắt thép** | [7](#cad) |
+| `KLHD`, `GTHD`, `GTPS`, `GiaTri` | Nhãn cột khối lượng / giá trị hợp đồng, phát sinh — add-in không xử lý riêng; dùng để cột khác lấy dữ liệu theo tên cột (dòng 1 = tên sheet) | [1.1](#11-nguyên-tắc-chung) |
 | `Start`, `EndPrint` ghi ở **dòng 3** (mốc cột) | `Start` = cột **đầu tiên** của vùng in; `EndPrint` = cột **ngay sau** cột in cuối. Các cột bên phải `EndPrint` là cột phụ, không in ra | [Cấu trúc sheet mục 5](HuongDanCauTrucSheet.md#5-cột-start-cột-endprint-và-cột-phụ) |
 | `Start`, `Title`, `Filter`, `End`, `EndPrint` ghi ở **cột đầu mục** (mốc dòng) | Đánh dấu dòng: `Start` = dòng mở đầu thân sheet; `Title` = dòng đầu tiêu đề bảng; `Filter` = dòng cuối tiêu đề (đặt nút lọc, dữ liệu bắt đầu ngay dòng sau); `End` = ngay dưới dòng dữ liệu cuối; `EndPrint` = ngay dưới dòng in cuối | [Cấu trúc sheet mục 4](HuongDanCauTrucSheet.md#cac-moc) |
-| `NhatKy`, `NhatKys`, `PhanLoai1`, `PhanLoai2`, `NgayNK`, `BoNhatKy`… | Nhật ký thi công | [Tạo nhật ký](HuongDanNhatKy.md) |
-| `NhapMayThietBi`, `NhatKyMayThietBi` | Máy, thiết bị trong nhật ký | [Nhập máy, thiết bị](HuongDanNhapMay.md) |
+| `NhatKys`, `NhatKyMayThietBi` | Cột tổng hợp nhật ký / máy theo ngày, lọc theo phân loại | [8](#nhatkys) |
+| `NhatKy`, `PhanLoai1`, `PhanLoai2`, `NgayNK`, `BoNhatKy`, `ViTri`, `NghiLam`, `LoaiNghi`, `CanhBaoNghi`… | Nhật ký thi công, ngày nghỉ | [Tạo nhật ký](HuongDanNhatKy.md) |
+| `NhapMayThietBi` | Máy, thiết bị trong nhật ký | [Nhập máy, thiết bị](HuongDanNhapMay.md) |
 | `TenCV`, `BatDau`, `KetThuc`, `NhanCong`, `CaMay`… | Bảng tiến độ | [Tiến độ](HuongDanTienDo.md) |
 
 Bấm tên mục ở cột **Xem** để tới hướng dẫn của mã đó. Đọc xong bấm **↑ Về Danh sách mã** ở cuối mỗi mục, hoặc nút Back của trình duyệt (`Alt + ←`), để quay lại đây.
@@ -306,7 +317,188 @@ Chi tiết (ô **Hệ số**, giữ biên bản vừa trang bằng `S-Const` / `
 
 ---
 
-## 5. Lỗi thường gặp
+<a id="trangin"></a>
+## 5. Định dạng, hình, ngắt trang, số trang: Format, AddPic, Break, Page, Pages
+
+Ba mã `Format`, `AddPic`, `Break` đều chạy tự động khi bấm **Update sheet**, **Cao dòng**, **Tăng / Giảm dòng** và lúc **In nhiều sheet** (trước khi in từng biên bản). Cột chứa mã nên đặt **ngoài vùng in** (bên phải `EndPrint`). Ô trong cột có thể là công thức: biên bản đổi theo dòng danh mục thì định dạng, hình, ngắt trang đổi theo.
+
+<a id="format"></a>
+### 5.1. Format — định dạng chữ theo dòng
+
+Cột **dòng 3 = `Format`**. Mỗi ô ghi cách định dạng cho các ô **cùng dòng**:
+
+```
+B, C, E, G + BUI5 + 3-15
+```
+
+| Phần | Ý nghĩa |
+|---|---|
+| `B, C, E, G` | Các cột cần định dạng, ngăn bằng dấu phẩy |
+| `BUI5` | `B` đậm, `I` nghiêng, `U` gạch chân (viết hoa / thường đều được, ghép tùy ý); 1 chữ số = mức **thụt lề** (0–9) |
+| `3-15` | Không bắt buộc: chỉ định dạng ký tự thứ 3 đến 15 (`3` = từ ký tự 3 đến hết). Chỉ dùng cho ô **không có công thức** |
+
+![Cột Format trên sheet XD.NTAB](HinhMaCot/05_Format.png)
+
+*① Ô `AE47` ghi `E+bi` → ② chữ ở cột E dòng 47 thành đậm nghiêng.*
+
+- Mỗi lần chạy, add-in **xóa đậm / nghiêng / gạch chân và thụt lề cũ** của các ô được nêu rồi áp lại → đổi nội dung ô Format là định dạng đổi theo. Dòng có ô Format trống thì không đụng tới.
+- Ví dụ công thức (sheet `NK.in`): `=IF(AD23="PhanLoai1:";"D+bi";"")&IF(AD23="PhanLoai2:";"D+ui1";"")` — dòng nhóm 1 đậm nghiêng, dòng nhóm 2 gạch chân nghiêng thụt 1.
+- Được có **nhiều cột** `Format`. Ô ra lỗi (`#NAME?`, `#VALUE!`…) thì dòng đó bị bỏ qua.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+<a id="addpic"></a>
+### 5.2. AddPic — chèn hình theo đường dẫn
+
+Cột **dòng 3 = `AddPic`**. Ô ghi cách chèn 1 hình; nhiều hình trong 1 ô thì ngăn bằng `;`:
+
+```
+C5:I23 + N8 + CC + 45
+```
+
+| Phần | Ý nghĩa |
+|---|---|
+| `C5:I23` | Vùng dán hình. Hình co giãn **giữ tỷ lệ** cho vừa vùng |
+| `N8` | Ô chứa **đường dẫn đầy đủ** của file hình (vd `D:\Anh\MongM1.jpg`). Ô này thường là công thức lấy từ danh mục theo ô `Select` → mỗi biên bản 1 hình |
+| `CC` | Vị trí trong vùng: `TL` `TC` `TR` (trên trái / giữa / phải), `CL` `CC` `CR` (giữa), `BL` `BC` `BR` (dưới). `F` = kéo **phủ kín** vùng (không giữ tỷ lệ). Bỏ trống = `TL` |
+| `45` | Không bắt buộc: góc xoay (độ). Có góc xoay thì hình luôn đặt giữa vùng |
+
+![Cột AddPic trên sheet DV.LMTN: 3 cách đặt hình](HinhMaCot/06_AddPic.png)
+
+*Sheet `DV.LMTN`: ④ ô `AJ40` chứa đường dẫn hình (cột `Select`, lấy theo dòng danh mục). ① `E40:P48+AJ40+TR` hình góc trên phải; ② `E49:P57+AJ40+45` xoay 45°; ③ `Q40:AC57+AJ40+F` phủ kín vùng.*
+
+- ⚠ Trước khi chèn, add-in **xóa mọi hình và shape chạm vào vùng dán** (kể cả hình bạn tự chèn tay) → không đặt hình, nút, chữ ký scan khác trong vùng này.
+- File hình không có / đường dẫn sai → hình cũ trong vùng vẫn bị xóa, không có hình mới, không báo lỗi.
+- Mỗi sheet chỉ dùng **1 cột** `AddPic` (cột đầu tiên). Hình chèn có thuộc tính di chuyển và co giãn theo ô, được in.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+<a id="break"></a>
+### 5.3. Break — ngắt trang in
+
+Cột **dòng 3 = `Break`**. Ghi đúng chữ `Break` (B hoa) ở dòng cần **bắt đầu trang mới**: add-in đặt ngắt trang ngay **trên** dòng đó. Ô có thể là công thức, vd `=IF(H30>2;"Break";"")`.
+
+- ⚠ Sheet có cột `Break` thì mỗi lần chạy add-in **xóa mọi ngắt trang đặt tay** (Page Break Preview) rồi đặt lại theo cột này.
+- Dòng `Break` nằm ở **trang cuối** thì không có tác dụng (Excel không cần ngắt).
+- Gán nhanh: chọn ô cột Break của dòng → Gán mã → kích đúp `Break` ([Gán mã 5.5](HuongDanGanMa.md#break)).
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+<a id="page"></a>
+### 5.4. Page, Pages — số trang và danh mục số trang
+
+**Cột `Page` (dòng 1 trống)** — ghi số trang của từng dòng trên chính sheet đó:
+
+1. Chọn 1 cột ngoài vùng in: dòng 1 **để trống**, dòng 2 gõ chữ đứng trước số trang (vd `Khối A`), dòng 3 gán `Page`.
+2. Đặt xong lề, khổ giấy, ngắt trang → bấm **Chỉnh trang in** (nhóm Sheet) → nút **Tạo cột số trang**.
+3. Mỗi dòng có mã ở cột đầu mục được ghi `Khối A 3/10` (trang 3 trên tổng 10 trang). Ghi là **chữ cố định**: sửa sheet làm đổi trang thì bấm lại nút.
+
+**Cột `Page` (dòng 1 = tên sheet khác)** — lấy số trang từ sheet đó theo mã dòng, khi bấm **Update sheet** (như cột lấy dữ liệu [mục 1](#1-lấy-dữ-liệu-từ-sheet-khác-madong-macot-select-link-tensheet)).
+
+**Cột `Pages` (dòng 1 trống)** — Update sheet ghi công thức **nối** các cột `Page` lấy từ sheet khác, ngăn bằng `; `. Dùng cho bảng tổng hợp / danh mục hồ sơ: mỗi công việc ghi nằm ở trang nào của từng phụ lục.
+
+![Cột Page trên KhoiA và cột Pages trên KL.TongHop](HinhMaCot/07_Page.png)
+
+*① Sheet `KhoiA`: cột Page, dòng 2 = "Khối A". Sheet `KL.TongHop`: ② 3 cột Page có dòng 1 = `KhoiA`, `KhoiA.CT`, `MEP.CTN`; ③ cột Pages nối lại.*
+
+- Sheet nguồn chỉ nên có **1** cột `Page` dòng 1 trống (nút Tạo cột số trang chỉ ghi cột đầu tiên; cột lấy về lấy cột cuối cùng).
+- Chưa có cột Page → nút báo cách tạo, không làm gì.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+---
+
+<a id="dutoan"></a>
+## 6. Diễn giải khối lượng: DuToanX
+
+Ghi **cả công thức ở ô dòng 3** của 1 cột trống (ngoài vùng in), vd:
+
+```
+DuToanD: F*G*H*I*J*K*L*M
+```
+
+- `D` (ngay sau chữ `DuToan`) = cột chữ đầu dòng (tên công việc / diễn giải).
+- Sau dấu `:` là biểu thức theo **tên cột** và phép tính `+ - * / ( )`.
+
+Khi bấm **Update sheet**, mỗi dòng dữ liệu của cột này được ghi chuỗi: `<chữ cột D>: <các số của F, G, H…>=<kết quả>`. Cột nào trống ở dòng đó thì bỏ qua. Dòng không có số nào chỉ chép chữ cột D. Chuỗi này dùng để **chép sang phần mềm dự toán** (cột diễn giải khối lượng).
+
+![Cột DuToanD trên sheet KhoiA](HinhMaCot/08_DuToan.png)
+
+*① Ô dòng 3 ghi `DuToanD: F*G*H*I*J*K*L*M`. ② Dòng 18: chữ cột D "Cao độ mặt đất tự nhiên trung bình" + số cột G `-2,15` → `…: -2,15=-2,15`.*
+
+- Dùng `=` thay `:` (vd `DuToanD= F*G`) thì chữ và biểu thức ngăn bằng `=`.
+- Mỗi sheet chỉ 1 cột `DuToan…`. Ô dòng 3 chỉ ghi `DuToan` (không có công thức) thì không làm gì.
+- Cột được **ghi đè** mỗi lần Update — không gõ tay vào cột này.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+---
+
+<a id="cad"></a>
+## 7. Mã cho nút Bóc K.Lượng 2 và Cắt thép
+
+Hai nút đọc / ghi Excel theo mã dòng 3, sheet thiếu mã thì không tìm được cột.
+
+**Bóc K.Lượng 2** (tab CBT.CAD → nhóm Lấy thông tin): lấy kích thước, số lượng từ đối tượng AutoCAD ghi vào dòng Excel.
+
+| Mã | Cột |
+|---|---|
+| `STT`, `TenCV`, `DonVi` | Số thứ tự, tên công việc, đơn vị |
+| `SLCK`, `SL1CK` | Số cấu kiện, số lượng trên 1 cấu kiện |
+| `Dai`, `Rong`, `Cao`, `DienTich` | Kích thước, diện tích đo từ bản vẽ |
+| `KLR`, `HeSo` | Khối lượng riêng, hệ số |
+| `KhoiLuong` | Khối lượng |
+| `Handle` | Mã đối tượng AutoCAD của dòng (để chọn lại / cập nhật đúng đối tượng) |
+
+Sheet trống: nút **Gán tên cột** trên form tự ghi mã vào ô `B3:N3` (`STT`, `TenCV`… `KhoiLuong`) — chỉ dùng cho sheet mới vì ghi đè các ô đó.
+
+**Cắt thép** (tab CBT.QCQS → Công cụ KL): tính tổ hợp cắt thanh thép tiêu chuẩn.
+
+| Mã | Cột |
+|---|---|
+| `SoHieu`, `DuongKinh`, `ChieuDai`, `SoLuong` | Số hiệu, đường kính, chiều dài 1 thanh, số lượng — form tự điền tên cột |
+| `ToHopCat` | Cột **đầu** của vùng kết quả 6 cột (ĐK, Số cây, Tổ hợp cắt, Sử dụng, Dư, Sơ đồ cắt). Vùng này bị **ghi đè** mỗi lần tính → để trống 6 cột từ cột này sang phải |
+
+Mẫu: sheet `KhoiA` (Bóc K.Lượng 2), `CatThep.CBT` (Cắt thép) trong file mẫu.
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+---
+
+<a id="nhatkys"></a>
+## 8. Nhật ký tổng: NhatKys, NhatKyMayThietBi
+
+Dùng ở sheet tổng hợp nhật ký (vd `NK.List`, mỗi dòng 1 ngày). Hai mã này **dòng 1 để trống**, add-in **ghi đè** mỗi lần Update sheet — không gõ tay.
+
+| Mã | Update ghi gì vào mỗi dòng |
+|---|---|
+| `NhatKys` | Các việc của ngày: ghép mọi cột `NhatKy` của dòng, bỏ việc bị ngày nghỉ (cột `NghiLam`) che, thêm các mục nghỉ |
+| `NhatKyMayThietBi` | Máy, thiết bị của các việc trong ngày, gộp trùng tên, cộng số lượng (xem [Nhập máy](HuongDanNhatKy.md#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi)) |
+
+Hai mã tự tính từ các cột `NhatKy` của chính dòng đó, không phụ thuộc nhau: sheet không có cột `NhatKys` vẫn có cột máy.
+
+**Lọc theo phân loại:** mỗi cột `NhatKys` / `NhatKyMayThietBi` đọc ô của **chính cột** ở 2 dòng mốc `PhanLoai1`, `PhanLoai2` (ghi ở cột đầu mục):
+
+- Ô **trống** → không lọc theo phân loại đó (lấy tất cả).
+- Ô **có mã** → chỉ lấy việc có phân loại thuộc mã đó. Nhiều mã ngăn bằng `;` (vd `NTCV;NTDV`), không phân biệt hoa / thường.
+- Việc **chưa gán** phân loại đó (ô PL ở danh mục trống) **không** vào cột có lọc. Mục nghỉ không gán phân loại thì vào mọi cột.
+- `TatCa` hay chữ nào khác chỉ là một mã bình thường — muốn lấy tất cả thì để **trống** ô.
+
+Nhờ vậy một sheet có nhiều cột tổng hợp cho từng loại hồ sơ:
+
+![Các cột NhatKys và NhatKyMayThietBi trên NK.List](HinhMaCot/09_NhatKys.png)
+
+*① `NhatKys` không ghi mã ở 2 dòng PhanLoai → nhật ký tổng của mọi việc. ② Cột `NhatKys` có `ThiCong` / `KhoiCC/XD` → chỉ việc thi công của khối CC/XD. ③ Chỉ ghi `HaTang` ở dòng PhanLoai2 → mọi loại việc của hạ tầng. ④ `NhatKyMayThietBi` có cùng mã lọc như ② → máy của các việc đó. Hình chỉ ghi gọn `[PL1/PL2] nội dung` cho dễ đọc; trong ô thật là chuỗi đầy đủ add-in dùng.*
+
+- Cột có lọc: Update ghi **ghi chú** vào ô mã ở dòng PhanLoai (rê chuột lên ô có tam giác đỏ): số mục đã tổng hợp và số ngày có mục, để kiểm tra mã lọc có đúng không. Ra 0 mục → xem lại chính tả mã so với cột PhanLoai ở danh mục.
+- Mã `NhatKys`, `NhatKyMayThietBi` **không lấy dữ liệu từ sheet khác**: ghi tên sheet ở dòng 1 thì Update bỏ qua cột (giống `PhanLoai1`).
+- Cột `LoaiNghi` (dòng 1 trống) ghi loại nghỉ của ngày cùng lúc với `NhatKys` — xem [Tạo nhật ký Bước 5](HuongDanNhatKy.md#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet).
+
+[↑ Về Danh sách mã](#danh-sách-mã)
+
+---
+
+## 9. Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân và cách xử lý |
 |---|---|
