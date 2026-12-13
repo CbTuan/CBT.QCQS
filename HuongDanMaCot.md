@@ -28,7 +28,7 @@
 |---|---|---|
 | `MaDong` | Cột ghi mã dòng của sheet nguồn; các cột bên phải lấy dữ liệu của dòng có mã đó | [1.2](#madong) |
 | `MaCot` | Cột ghi tên cột của sheet nguồn; lấy ô giao giữa cột đó và dòng `Select` (biên bản lấy dòng đang chọn của danh mục) | [1.3](#macot) |
-| `Select` | Mốc dòng đang chọn của sheet danh mục; cột lấy dữ liệu kiểu `MaCot` | [1.3](#select) |
+| `Select` | Mốc dòng đang chọn của sheet danh mục; cột lấy dữ liệu kiểu `MaCot` | [1.3](#select), [qua lại danh mục ↔ biên bản](#vedanhmuc) |
 | `Link` | Ô bấm để nhảy tới dòng cùng mã ở sheet nguồn | [1.4](#link) |
 | `TenSheet` | Mỗi dòng lấy dữ liệu từ một sheet khác nhau | [1.5](#tensheet) |
 | `PhanCap` | Số cấp của dòng tổng (1, 2, 3…) | [2.1](#phancap) |
@@ -126,6 +126,27 @@ Các bước gán: chọn ô cột `MaCot` → **Gán mã** → form liệt kê 
 - Cột dữ liệu ghi mã dòng 3 khác `Select` (một mốc / mã dòng khác của danh mục) thì lấy theo dòng có mã đó.
 - Ô `MaCot` trống → ô lấy dữ liệu cùng dòng để trống. Tên cột ghi sai → kiểu `LINK =` ra ô trống, các kiểu khác ra `#N/A` (hoặc `0` khi có IFERROR).
 - Dòng `Select`, `Chọn dòng`, `Tăng / Giảm dòng`, `In nhiều sheet` đều đọc mốc này: xem [Cấu trúc sheet](HuongDanCauTrucSheet.md#cac-moc).
+
+<a id="vedanhmuc"></a>
+#### Đi lại giữa danh mục và biên bản: Go to sheet, Về danh mục
+
+> Có từ bản `v2026121304`. Bản cũ hơn: tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Kiểm tra cập nhật**.
+
+**Từ danh mục sang biên bản.** Ở sheet danh mục (vd `XD.List`), chọn ô ở cột có **dòng 3 = `TenSheet`** (ô ghi tên biên bản, vd `XD.NTAB`) → bấm **Go to sheet**. Add-in **chọn luôn dòng đó** như nút **Chọn dòng**, rồi mở biên bản đúng dòng vừa chọn.
+
+- Chỉ chọn dòng khi ô nằm trong vùng dữ liệu, dòng có mã ở cột đầu mục và danh mục có mốc `Select`. Thiếu một điều kiện thì chỉ nhảy sheet, không đổi dòng đang chọn.
+- Cao dòng của biên bản không tự tính lại (giống nút **Chọn dòng**). Nội dung dòng mới dài hơn thì bấm **Cao dòng**.
+
+**Từ biên bản về danh mục.** **Update sheet** tự ghi link **Về danh mục** vào **ô dòng 2 của cột `Select`**. Kích vào link là về đúng dòng đang chọn của danh mục, vùng in của dòng đó được tô chọn. Nếu dòng có ghi tên biên bản ở cột `TenSheet` thì ô đang đứng nằm ngay ở cột đó: bấm **Go to sheet** là quay lại biên bản.
+
+- Biên bản chưa có link: bấm **Update sheet** một lần.
+- Ô dòng 2 đã có chữ bạn tự gõ thì add-in giữ nguyên, không ghi link. Muốn có link thì xóa chữ rồi Update lại.
+- Không tạo link khi danh mục nằm ở file khác, không có mốc `Select`, hoặc biên bản đang khóa (Protect).
+
+**Update sheet** còn làm thêm trên biên bản:
+
+- Ghi **ghi chú hướng dẫn** ở ô dòng 2 cột `MaDong` / `MaCot` (cách dùng nút Gán mã). Ghi chú bạn tự viết được giữ nguyên.
+- **Cố định 3 hàng đầu** (Freeze) khi sheet có cột `Select`, dòng 1 của cột đó có tên sheet, và sheet chưa cố định khung. Đã cố định kiểu khác hoặc đang chia đôi cửa sổ (Split) thì giữ nguyên.
 
 [↑ Về Danh sách mã](#danh-sách-mã)
 
@@ -507,6 +528,7 @@ Nhờ vậy một sheet có nhiều cột tổng hợp cho từng loại hồ s�
 | Ra `#N/A` | Mã dòng / tên cột không có ở sheet nguồn. Chọn kiểu `IFERROR(...)` ở ô **Hàm:** để ra `0`, hoặc sửa mã |
 | Sheet nguồn sắp xếp lại dòng, số liệu lệch | Đang dùng kiểu `LINK =` (trỏ thẳng ô). Bấm Update lại, hoặc chuyển sang `INDEX(MATCH)` |
 | Biên bản không đổi khi Tăng / Giảm dòng | Ô vùng in chưa tham chiếu tới cột `Select`; hoặc ô `MaCot` trống / sai tên cột |
+| Không thấy link **Về danh mục** | Chưa Update sheet từ bản `v2026121304`; ô dòng 2 cột `Select` đã có chữ; danh mục ở file khác hoặc không có mốc `Select` ([xem](#vedanhmuc)) |
 | Cột `Link` trống | Dòng không có mã, hoặc mã không có ở sheet nguồn |
 | Lọc in 1 lọc sai cột | Sheet có nhiều cột `LocIn` (hoặc có cột mã `Filter`): Lọc in 1 dùng cột bên phải nhất. Bỏ mã ở cột thừa |
 | Lọc cấp 0 ẩn hết dòng | Mọi dòng đều có cấp ≠ 0: dòng chi tiết phải để trống cột PhanCap |
