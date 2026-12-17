@@ -265,6 +265,7 @@ Mỗi ngày của việc lấy nội dung theo thứ tự sau, gặp ô có ch�
 - Mã so với mã ở dòng mốc của **cột ngày**, không phân biệt chữ hoa / thường.
 - Mã ở dòng mốc không khớp nhóm cột ngày nào thì popup Update sheet cảnh báo.
 - Sheet ngày nghỉ (`Nghi.List`) không dùng hai cột này.
+- Ở `NK.List`, cột `TenCVNKs` / `ViTriNKs` liệt kê riêng tên việc / vị trí của mọi việc trong ngày (bỏ trùng, mỗi mục 1 dòng) — xem [Mã cột mục 8](HuongDanMaCot.md#nhatkys).
 
 ---
 
@@ -550,6 +551,7 @@ Cuối cùng, ở `NK.List`: chèn thêm một cột cạnh các cột Nhật k�
 | Cột Nhật ký của danh mục bị ghi đè | Cột có mã `NhatKy` và dòng 1 trống là cột do add-in ghi, mỗi lần Update ghi lại. Ghi chú tay thì đặt ở cột khác |
 | Máy không có trong nhật ký / cột NhatKyMayThietBi trống | Chưa bấm Update tại NK.List; mã ở dòng mốc của cột `NhapMayThietBi` không khớp nhóm cột ngày (xem cảnh báo của Update); dòng không có ngày của nhóm đó; ngày bị Nghi.List che; dòng bị đánh dấu `BoNhatKy`; NK.List chưa có cột `NhatKyMayThietBi` (6.4) |
 | Số lượng máy không cộng lại | Hai chỗ ghi khác đơn vị (`ca` và `giờ`, hoặc một chỗ không ghi đơn vị) thì cộng riêng; số phải nằm trong ngoặc ở cuối tên (6.2) |
+| Popup báo "ô vượt 32767 ký tự, đã bỏ … mục cuối" | Ngày đó có quá nhiều việc, ô `NhatKy` của NK.List chạm giới hạn ký tự của Excel. Tách cột `NhatKy` theo phân loại (mỗi cột một nhóm việc) hoặc rút gọn nội dung `TenCVNK` / `ViTriNK` |
 | Muốn nhật ký bắt đầu từ ngày khởi công | Sửa ô Ngày NK ở dòng đầu của NK.List; các dòng dưới tự tăng |
 
 ---
