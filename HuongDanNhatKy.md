@@ -17,7 +17,7 @@
   - [4.1 Kiểm tra việc gán trùng ngày nghỉ (CanhBaoNghi)](#41-kiểm-tra-việc-gán-trùng-ngày-nghỉ-cột-canhbaonghi)
 - [Bước 5. Bảng ngày nhật ký (NK.List) và Update sheet](#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet)
 - [Bước 6. Nhập máy, thiết bị (không bắt buộc)](#bước-6-nhập-máy-thiết-bị-không-bắt-buộc)
-  - [6.1 Tạo cột](#61-tạo-cột-nhập-máy-ở-sheet-danh-mục) · [6.2 Cách ghi](#62-cách-ghi-trong-ô) · [6.3 Vào nhật ký](#63-máy-vào-nhật-ký-thế-nào) · [6.4 Tổng hợp theo ngày](#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi) · [6.5 Form](#65-form-nhập-máy-thiết-bị)
+  - [6.1 Tạo cột](#61-tạo-cột-nhập-máy-ở-sheet-danh-mục) · [6.2 Cách ghi](#62-cách-ghi-trong-ô) · [6.3 Vào nhật ký](#63-máy-vào-nhật-ký-thế-nào) · [6.4 Tổng hợp theo ngày](#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi) · [6.5 Form](#65-form-nhập-máy-thiết-bị) · [6.6 Nhân lực](#66-nhân-lực-cột-nhanluc)
 - [Bước 7. Xem và in nhật ký (NK.in)](#bước-7-xem-và-in-nhật-ký-nkin)
 - [Tự lập một danh mục mới](#tự-lập-một-danh-mục-mới)
 - [Câu hỏi thường gặp và lỗi](#câu-hỏi-thường-gặp-và-lỗi)
@@ -235,6 +235,37 @@ Mỗi ô dòng mốc ghi **một** mã (gán bằng **Gán mã** như [Ví dụ 
 
 Ô đánh dấu có thể là công thức, vd `=IF(<ô cột Cấp>>0;"x";"")` để mọi dòng có cấp tự bỏ khỏi nhật ký. Mã ở dòng mốc không khớp cột ngày nào → popup Update sheet cảnh báo.
 
+### 3.8. Nội dung nhật ký riêng cho từng loại ngày (cột TenCVNK, ViTriNK)
+
+Mặc định mỗi việc ghi vào nhật ký bằng **tên việc** (cột `TenCV`) + ". " + **vị trí** (cột `ViTri`), giống nhau ở mọi ngày. Muốn ngày thi công và ngày nghiệm thu ghi khác nhau, ví dụ:
+
+- ngày thi công: *Đổ bê tông đài móng M1–M5. Trục A1-E/1->3*
+- ngày nghiệm thu: *Nghiệm thu BB số 6/KCC/BT: đổ bê tông đài móng M1–M5*
+
+thì thêm cột `TenCVNK` (thay tên việc) hoặc `ViTriNK` (thay vị trí):
+
+1. Chèn một cột bên phải cột **EndPrint**. Dòng 1 để trống, dòng 2 ghi tiêu đề tùy ý (vd "Nội dung NK nghiệm thu").
+2. Chọn ô dòng 3 của cột → **Gán mã** → kích đúp `TenCVNK` (hoặc `ViTriNK`).
+3. Ở **dòng mốc PhanLoai1** của cột, gán mã nhóm cột ngày sẽ dùng cột này, vd `NTCV`.
+4. Gõ nội dung, hoặc dùng công thức ghép từ các cột khác, vd `="Nghiệm thu BB số "&D37&": "&E37`.
+5. Bấm **Update sheet**.
+
+Mỗi ngày của việc lấy nội dung theo thứ tự sau, gặp ô có chữ thì dừng:
+
+| Thứ tự | Cột `TenCVNK` / `ViTriNK` có ở dòng mốc | Áp cho |
+|---|---|---|
+| 1 | PhanLoai1 **và** PhanLoai2 khớp nhóm cột ngày | đúng nhóm đó |
+| 2 | chỉ PhanLoai1 khớp | mọi nhóm có PhanLoai1 đó |
+| 3 | chỉ PhanLoai2 khớp | mọi nhóm có PhanLoai2 đó |
+| 4 | cả hai ô trống | mọi nhóm, kể cả cặp Bắt đầu / Kết thúc không mã |
+| 5 | — | cột `TenCV` / `ViTri` như mặc định |
+
+- Ô trống ở một dòng thì dòng đó dùng mức sau, vì vậy chỉ cần gõ cho những việc muốn ghi khác.
+- Nhiều cột cùng mức: nội dung **nối theo thứ tự cột**, `TenCVNK` cách nhau ". ", `ViTriNK` cách nhau ", ".
+- Mã so với mã ở dòng mốc của **cột ngày**, không phân biệt chữ hoa / thường.
+- Mã ở dòng mốc không khớp nhóm cột ngày nào thì popup Update sheet cảnh báo.
+- Sheet ngày nghỉ (`Nghi.List`) không dùng hai cột này.
+
 ---
 
 ## Bước 4. Khai báo ngày nghỉ (`Nghi.List`)
@@ -378,15 +409,17 @@ Bấm **Update sheet tại `NK.List`** (như Bước 5). Với mỗi dòng danh 
 Ở `NK.List` (sheet tổng hợp), một cột có mã dòng 3 `NhatKyMayThietBi`, dòng 1 để trống. Update sheet ghi vào mỗi dòng (mỗi ngày) danh sách máy của tất cả công việc trong ngày đó:
 
 - máy trùng tên (không phân biệt hoa / thường) gộp làm một, giữ thứ tự gặp đầu tiên;
-- **cộng số lượng riêng theo từng đơn vị**; không ghi đơn vị là một loại riêng; số nguyên ghi 2 chữ số:
+- **cộng số lượng riêng theo từng đơn vị**; không ghi đơn vị là một loại riêng;
+- cộng xong thì **làm tròn lên** từng loại thành số nguyên, ghi 2 chữ số:
 
 ```
-Máy đào (2 ca)  +  Máy đào (1,5 giờ + 1)   →   Máy đào (02 ca + 1,5 giờ + 01)
+Máy đào (2 ca)  +  Máy đào (1,5 giờ + 1)   →   Máy đào (02 ca + 02 giờ + 01)
+Ô tô (0,3)  +  Ô tô (0,4)                  →   Ô tô (01)
 ```
 
 - không chỗ nào ghi số lượng → chỉ ghi tên.
 
-Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa ở danh mục. Ghi mã ở 2 dòng PhanLoai của cột thì chỉ gộp máy của các việc khớp mã, như cột `NhatKys` ([Mã cột mục 8](HuongDanMaCot.md#nhatkys)). Muốn tính bằng công thức ở chỗ khác: hàm tự tạo `TTMayThiCong(VùngMáy; VùngBắtĐầu; VùngKếtThúc; Ngày)` cho cùng kết quả cho một ngày (xem [Hướng dẫn hàm tự tạo](HuongDanHamTuTao.md)).
+Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa ở danh mục. Ghi mã ở 2 dòng PhanLoai của cột thì chỉ gộp máy của các việc khớp mã, như cột `NhatKys` ([Mã cột mục 8](HuongDanMaCot.md#nhatkys)). Muốn tính bằng công thức ở chỗ khác: hàm tự tạo `TTMayThiCong(VùngMáy; VùngBắtĐầu; VùngKếtThúc; Ngày)` gộp máy cho một ngày theo cùng quy tắc, nhưng **giữ số lẻ, không làm tròn** (xem [Hướng dẫn hàm tự tạo](HuongDanHamTuTao.md)).
 
 ### 6.5. Form Nhập máy, thiết bị
 
@@ -395,6 +428,51 @@ Cột này do add-in ghi, mỗi lần Update ghi lại — sửa máy thì sửa
 Muốn sửa từ khóa từ điển cho công trình mình: chèn sheet `TuDienMTC` (QC Form → NHẬT KÝ THI CÔNG) vào file rồi sửa. Không chèn thì add-in dùng từ điển có sẵn.
 
 ![Từ điển máy thi công TuDienMTC](HinhNhatKy/05_TuDienMTC.png)
+
+### 6.6. Nhân lực (cột `NhanLuc`)
+
+Ghi nhân lực theo từng công việc ở sheet danh mục, giống cột máy. **Loại nhân lực do bạn tự đặt** ở tiêu đề dòng 2 của cột, vd `Cán bộ kỹ thuật`, `Lái máy`, `Nhân công`. Update sheet đưa vào nhật ký những ngày công việc có mặt, rồi cộng tổng theo ngày ở `NK.List`.
+
+**Ở sheet danh mục:**
+
+1. Chèn cột, gán mã dòng 3 là `NhanLuc`, dòng 1 để trống. **Dòng 2 ghi tên loại** (bắt buộc; trống thì Update báo và bỏ qua cột). Mỗi loại một cột; 2 cột cùng tên loại thì nối với nhau.
+2. Ô ở dòng mốc PhanLoai1 / PhanLoai2 của cột ghi mã nhóm cột ngày (vd `ThiCong`), giống 6.1. **Cả hai ô trống** → gắn vào mục nhật ký **đầu tiên** của dòng, để không cộng trùng khi ngày thi công và ngày nghiệm thu trùng nhau.
+3. Cách ghi trong ô giống cột máy (6.2): tên cách nhau dấu phẩy, số lượng trong ngoặc ở cuối tên. **Chỉ ghi số** (vd `15`, `0,5`) thì hiểu là số lượng, không ghi tên. Được ghi số lẻ.
+
+| Dòng 2 | Ghi trong ô | Hiểu là |
+|---|---|---|
+| `Cán bộ kỹ thuật` | `Nguyễn Văn A, Trần B` | 2 cán bộ, chỉ ghi tên |
+| `Nhân công` | `Thợ nề (5), Phụ hồ (3)` | 5 thợ nề, 3 phụ hồ |
+| `Nhân công` | `15` | 15 người, không chia loại |
+| `Lái máy` | `Nguyễn C, 1` | 1 người tên Nguyễn C và 1 người không ghi tên |
+
+> Cột `NhanCong` của Tiến độ (số nhân công mỗi ngày để vẽ biểu đồ, xem [Hướng dẫn tiến độ](HuongDanTienDo.md)) **không vào nhật ký**. Muốn nhân công có trong nhật ký thì dùng cột `NhanLuc` có dòng 2 là `Nhân công`.
+
+**Ở `NK.List`:** chèn cột mã dòng 3 `NhanLucs`, dòng 1 để trống. Chọn ô **dòng 2** của cột → **Gán mã**: form liệt kê các tên loại đang có ở dòng 2 cột `NhanLuc` của sheet nguồn (kèm cột `NhanLucs` nào đã dùng loại đó) → kích đúp để ghi; chọn `(Trống - gộp mọi loại)` để xóa ô.
+
+- **Dòng 2 ghi tên loại** (giống dòng 2 cột `NhanLuc` ở sheet danh mục, không phân biệt hoa / thường) → ô chỉ ghi loại đó. Không khớp loại nào thì Update báo "xem lại tiêu đề dòng 2".
+- **Dòng 2 để trống** → ô gộp mọi loại, mỗi loại một dòng, vd:
+
+```
+Cán bộ kỹ thuật: Nguyễn Văn A, Trần B
+Lái máy: 02
+Nhân công: Thợ nề (03), Phụ hồ (01)
+```
+
+Mỗi lần Update, mỗi dòng (mỗi ngày) ghi tổng của tất cả công việc trong ngày đó:
+
+- số lượng cộng theo từng loại (tên trùng không phân biệt hoa / thường), cộng xong **làm tròn lên** từng loại;
+- tên không có số lượng chỉ ghi một lần;
+- cột có tên loại mà **mọi ô đều chỉ ghi số** → ô kết quả là **một số** (tổng đã làm tròn lên), dùng được trong công thức của `NK.in`, vd `="Nhân công: "&X12&" người"`;
+- có cả số không tên lẫn tên → phần không tên ghi `Khác (n)` ở cuối.
+
+```
+Cột dòng 2 "Nhân công", ngày có 3 công việc ghi:  2,5  |  3  |  0,4    →   6
+Ngày có 2 công việc ghi:  Thợ nề (2,5), Phụ hồ (1)  |  Thợ nề (0,5), 3
+                          →   Thợ nề (03), Phụ hồ (01), Khác (03)
+```
+
+Ngày bị `Nghi.List` che (Bước 4) không có mục nhật ký nên không tính nhân lực. Ghi mã ở 2 dòng PhanLoai của cột `NhanLucs` thì chỉ cộng các việc khớp mã, như cột `NhatKyMayThietBi` (6.4).
 
 [↑ Về Mục lục](#mục-lục)
 
