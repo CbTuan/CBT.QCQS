@@ -71,7 +71,7 @@ Mã **in đậm** là bắt buộc (form tô xanh trên trang Gán mã).
 | `BatDau0`, `KetThuc0`, `SoNgay0` | Ngày **kế hoạch** | Chỉ cần khi vẽ **Công việc kế hoạch** (thanh nền để so sớm / muộn) |
 | **`SBieuDo`**, **`EBieuDo`** | Cột đầu / cột cuối vùng biểu đồ | Muốn kéo dài thời gian: chèn thêm cột vào giữa, giữ 2 mã ở 2 đầu |
 | **`EndPrint`** | Cột ngay sau cột in cuối | Các cột sau đó (nhân công, ca máy, kế hoạch…) không in |
-| `NhanCong`, `CaMay` | Số nhân công / số ca máy **mỗi ngày** của công việc | Chỉ cần khi vẽ biểu đồ nhân công / ca máy |
+| `NhanCong`, `CaMay` | Số nhân công / số ca máy **mỗi ngày** của công việc (ô chỉ ghi số). Không vào nhật ký; muốn ghi nhân lực vào nhật ký dùng cột `NhanLuc` — xem [Nhật ký mục 6.6](HuongDanNhatKy.md#66-nhân-lực-cột-nhanluc) | Chỉ cần khi vẽ biểu đồ nhân công / ca máy |
 
 ### 3.2. Mã dòng (cột đầu mục)
 
