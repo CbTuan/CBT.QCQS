@@ -46,7 +46,7 @@
 | `KLHD`, `GTHD`, `GTPS`, `GiaTri` | Nhãn cột khối lượng / giá trị hợp đồng, phát sinh — add-in không xử lý riêng; dùng để cột khác lấy dữ liệu theo tên cột (dòng 1 = tên sheet) | [1.1](#11-nguyên-tắc-chung) |
 | `Start`, `EndPrint` ghi ở **dòng 3** (mốc cột) | `Start` = cột **đầu tiên** của vùng in; `EndPrint` = cột **ngay sau** cột in cuối. Các cột bên phải `EndPrint` là cột phụ, không in ra | [Cấu trúc sheet mục 5](HuongDanCauTrucSheet.md#5-cột-start-cột-endprint-và-cột-phụ) |
 | `Start`, `Title`, `Filter`, `End`, `EndPrint` ghi ở **cột đầu mục** (mốc dòng) | Đánh dấu dòng: `Start` = dòng mở đầu thân sheet; `Title` = dòng đầu tiêu đề bảng; `Filter` = dòng cuối tiêu đề (đặt nút lọc, dữ liệu bắt đầu ngay dòng sau); `End` = ngay dưới dòng dữ liệu cuối; `EndPrint` = ngay dưới dòng in cuối | [Cấu trúc sheet mục 4](HuongDanCauTrucSheet.md#cac-moc) |
-| `NhatKys`, `NhatKyMayThietBi` | Cột tổng hợp nhật ký / máy theo ngày, lọc theo phân loại | [8](#nhatkys) |
+| `NhatKys`, `NhatKyMayThietBi`, `NhanLucs`, `TenCVNKs`, `ViTriNKs` | Cột tổng hợp nhật ký / máy / nhân lực / tên việc / vị trí theo ngày, lọc theo phân loại | [8](#nhatkys) |
 | `NhatKy`, `PhanLoai1`, `PhanLoai2`, `NgayNK`, `BoNhatKy`, `ViTri`, `NghiLam`, `LoaiNghi`, `CanhBaoNghi`… | Nhật ký thi công, ngày nghỉ | [Tạo nhật ký](HuongDanNhatKy.md) |
 | `NhapMayThietBi` | Máy, thiết bị trong nhật ký | [Nhập máy, thiết bị](HuongDanNhapMay.md) |
 | `TenCV`, `BatDau`, `KetThuc`, `NhanCong`, `CaMay`… | Bảng tiến độ | [Tiến độ](HuongDanTienDo.md) |
@@ -495,8 +495,20 @@ Dùng ở sheet tổng hợp nhật ký (vd `NK.List`, mỗi dòng 1 ngày). Hai
 |---|---|
 | `NhatKys` | Các việc của ngày: ghép mọi cột `NhatKy` của dòng, bỏ việc bị ngày nghỉ (cột `NghiLam`) che, thêm các mục nghỉ |
 | `NhatKyMayThietBi` | Máy, thiết bị của các việc trong ngày, gộp trùng tên, cộng số lượng (xem [Nhập máy](HuongDanNhatKy.md#64-cột-tổng-hợp-máy-theo-ngày-nhatkymaythietbi)) |
+| `TenCVNKs` | Danh sách **tên việc** trong ngày (như cột `TenCVNK` / `TenCV` của việc, không kèm vị trí), bỏ tên trùng; mỗi tên 1 dòng, cuối dòng có dấu `;`, dòng cuối có dấu `.` |
+| `ViTriNKs` | Danh sách **vị trí** trong ngày (như cột `ViTriNK` / `ViTri`), bỏ trùng, cùng cách xuống dòng như `TenCVNKs`; việc không ghi vị trí thì không có dòng |
 
-Hai mã tự tính từ các cột `NhatKy` của chính dòng đó, không phụ thuộc nhau: sheet không có cột `NhatKys` vẫn có cột máy.
+Các mã này tự tính từ các cột `NhatKy` của chính dòng đó, không phụ thuộc nhau: sheet không có cột `NhatKys` vẫn có cột máy, cột tên việc.
+
+Ví dụ một ô `TenCVNKs`:
+
+```
+Đổ bê tông đài móng M1–M5;
+Cốt thép dầm sàn tầng 2;
+Nghiệm thu vật liệu thép CB400-V.
+```
+
+Danh mục mới thêm hoặc đổi cột `TenCV` / `ViTri` / `TenCVNK` / `ViTriNK` thì bấm **Update sheet** ở danh mục (hoặc Update `NK.List`, add-in tự cập nhật danh mục nguồn) để cột `TenCVNKs` tách đúng tên và vị trí.
 
 **Lọc theo phân loại:** mỗi cột `NhatKys` / `NhatKyMayThietBi` đọc ô của **chính cột** ở 2 dòng mốc `PhanLoai1`, `PhanLoai2` (ghi ở cột đầu mục):
 
@@ -513,7 +525,8 @@ Nhờ vậy một sheet có nhiều cột tổng hợp cho từng loại hồ s�
 
 - Cột có lọc: Update ghi **ghi chú** vào ô mã ở dòng PhanLoai (rê chuột lên ô có tam giác đỏ): số mục công việc đã tổng hợp và số ngày có mục, để kiểm tra mã lọc có đúng không (mục ngày nghỉ áp cho mọi mã nên không đếm). Ra 0 mục → ghi chú nhắc "Xem lại chính tả mã": so mã với cột PhanLoai ở danh mục.
 - Cột `NhatKyMayThietBi` ghi 2 số: số mục **có ghi máy** (và số ngày có máy) trong tổng số mục khớp mã, vd *"Đã tổng hợp máy của 45 mục (45 ngày), trong 99 mục công việc khớp PhanLoai1 = ThiCong…"*. Cột trống mà ghi chú báo *"Các mục khớp mã không ghi máy"* là đúng: mã lọc đúng nhưng các việc đó không nhập máy (vd nghiệm thu).
-- Mã `NhatKys`, `NhatKyMayThietBi` **không lấy dữ liệu từ sheet khác**: ghi tên sheet ở dòng 1 thì Update bỏ qua cột (giống `PhanLoai1`).
+- Mã `NhatKys`, `NhatKyMayThietBi`, `NhanLucs`, `TenCVNKs`, `ViTriNKs` **không lấy dữ liệu từ sheet khác**: ghi tên sheet ở dòng 1 thì Update bỏ qua cột (giống `PhanLoai1`).
+- Một ô Excel chứa tối đa 32.767 ký tự. Ngày có quá nhiều việc làm ô `NhatKy` của `NK.List` vượt giới hạn này thì add-in giữ các việc đầu, bỏ các việc cuối (không cắt giữa một việc) và popup Update sheet báo số ô, số việc bị bỏ. Khi đó nên tách thành nhiều cột `NhatKy` theo phân loại hoặc rút gọn nội dung `TenCVNK` / `ViTriNK`.
 - Cột `LoaiNghi` (dòng 1 trống) ghi loại nghỉ của ngày cùng lúc với `NhatKys` — xem [Tạo nhật ký Bước 5](HuongDanNhatKy.md#bước-5-bảng-ngày-nhật-ký-nklist-và-update-sheet).
 
 [↑ Về Danh sách mã](#danh-sách-mã)
