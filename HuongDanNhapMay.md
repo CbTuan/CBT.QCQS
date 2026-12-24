@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn form Nhập máy, thiết bị
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở form: tab **CBT.QCQS → nhóm Hồ sơ KCS → Công cụ KCS → Nhập máy, thiết bị**.
 > Mở trang này: **Công cụ KCS → Hướng dẫn nhập máy, thiết bị**, hoặc nút **?** góc trên phải form.
@@ -141,3 +145,5 @@ Máy đào 1,25 m3 (2 ca), Đầm dùi 1,5 kW (1,5 giờ + 1), Máy phát điệ
 | Nút **Lấy dòng đang chọn** màu vàng | Vùng chọn trên Excel đã đổi — bấm nút để làm tiếp với các dòng mới |
 | Khung phía bên phải trống | Sheet không có cột `TenCV`, hoặc tên công việc không khớp từ điển — tích **Tất cả** để chọn máy |
 | "Không ghi được ô … (sheet khóa?)" | Bỏ bảo vệ sheet (Review → Unprotect Sheet) |
+
+</div>
