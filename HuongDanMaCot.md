@@ -1,13 +1,27 @@
 # Hướng dẫn mã cột
 
-> Mã cột là chữ ghi ở **dòng 3** của mỗi cột (`MaDong`, `LocIn`, `PhanCap`, `CaoDong`…). Add-in đọc mã này để biết cột dùng làm gì.
 > Mở trang này từ Excel: tab **CBT.QCQS → nhóm Sheet → Công cụ Sheet → Hướng dẫn mã cột**, hoặc nút **? Hướng dẫn mã** trên form **Gán mã** (mở thẳng mục của mã đang chọn).
-> Sheet trong hình là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
-> Nên đọc trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) · [Form Gán mã](HuongDanGanMa.md). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
+> Nên làm trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) · [Form Gán mã](HuongDanGanMa.md). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
----
+**Mã cột** là chữ ghi ở **dòng 3** của mỗi cột (`MaDong`, `LocIn`, `PhanCap`, `CaoDong`…), cho add-in biết cột đó dùng làm gì.
+
+- **Đã biết mã cần tìm:** xem ngay [Danh sách mã](#danh-sách-mã).
+- **Mới dùng lần đầu:** làm ví dụ dưới đây. Đây là việc hay gặp nhất: **lấy đơn giá từ bảng giá sang bảng dự trù**, đổi giá một chỗ thì mọi nơi đổi theo.
+
+![Đơn giá và thành tiền lấy từ bảng giá](HinhMaCot/35_DuaVaoBang.png)
 
 ## Mục lục
+
+**Làm theo thứ tự:**
+
+- [Chuẩn bị](#chuan-bi)
+- [Bước 1. Đặt mã cho từng dòng của bảng giá](#buoc-1)
+- [Bước 2. Khai báo 2 cột lấy dữ liệu](#buoc-2)
+- [Bước 3. Chọn vật tư cho từng dòng](#buoc-3)
+- [Bước 4. Update sheet và đưa vào bảng](#buoc-4)
+- [Bước 5. Đổi giá và xem kết quả](#buoc-5)
+
+**Tra cứu:**
 
 - [Danh sách mã](#danh-sách-mã)
 - [1. Lấy dữ liệu từ sheet khác: MaDong, MaCot, Select, Link, TenSheet](#1-lấy-dữ-liệu-từ-sheet-khác-madong-macot-select-link-tensheet)
@@ -20,7 +34,96 @@
 - [8. Nhật ký tổng: NhatKys, NhatKyMayThietBi](#8-nhật-ký-tổng-nhatkys-nhatkymaythietbi)
 - [9. Lỗi thường gặp](#9-lỗi-thường-gặp)
 
+<a id="chuan-bi"></a>
+## Chuẩn bị
+
+Trong một file mới, tạo 2 sheet tên `BangGia` và `DuTru`, gõ như hình, đúng vị trí ô (dòng 1 để trống). Cột Thành tiền của `DuTru`: gõ `=C6*D6` vào `E6` rồi chép xuống `E9`.
+
+![Hai bảng ban đầu: bảng giá và bảng dự trù](HinhMaCot/31_HaiBang.png)
+
+Ở **mỗi sheet**, bấm **Update sheet** → **Yes**, xóa chữ `End`, `EndPrint` add-in ghi ở cuối cột A (`A21`, `A22`), rồi gõ lại mốc cho đúng chỗ:
+
+| Ô | Sheet `BangGia` | Sheet `DuTru` |
+|---|---|---|
+| `A7` / `A8` | `Title` / `Filter` | `Title` / `Filter` |
+| Ngay dưới dòng dữ liệu cuối | `A12` = `End`, `A13` = `EndPrint` | `A13` = `End`, `A14` = `EndPrint` |
+| `B3` | `Start` | `Start` |
+
+Chưa rõ các mốc này thì làm trước trang [Cấu trúc sheet](HuongDanCauTrucSheet.md#buoc-1).
+
+Trong hình, **khung đỏ** là ô bạn gõ hoặc nút bạn bấm, **khung xanh** là chỗ add-in tự ghi.
+
+<a id="buoc-1"></a>
+## Bước 1. Đặt mã cho từng dòng của bảng giá
+
+**Làm gì:** ở sheet `BangGia`, gõ:
+
+| Ô | Gõ | Để làm gì |
+|---|---|---|
+| `A9`, `A10`, `A11` | `xm`, `cat`, `thep` | **Mã dòng**: tên gọi ngắn của từng vật tư, không trùng nhau |
+| `C3`, `D3`, `E3` | `TenCV`, `DonVi`, `DonGia` | **Mã cột** |
+| `C2`, `E2` | `Tên vật tư`, `Đơn giá` | Tên cột để bạn đọc |
+
+Bấm **Update sheet**.
+
+![Bảng giá đã có mã dòng và mã cột](HinhMaCot/32_BangGia.png)
+
+**Phải thấy:** nút lọc nằm ở dòng 8.
+
+<a id="buoc-2"></a>
+## Bước 2. Khai báo 2 cột lấy dữ liệu
+
+**Làm gì:** ở sheet `DuTru`, gõ 4 ô vào cột `H` và `I`, bên phải cột `EndPrint` (phần không in):
+
+| | Cột H | Cột I |
+|---|---|---|
+| Dòng 1 | `BangGia` | `BangGia` |
+| Dòng 3 | `MaDong` | `DonGia` |
+
+- Dòng 1 là **tên sheet nguồn**, gõ đúng tên sheet.
+- Cột `MaDong`: bạn ghi **cần lấy dòng nào** của bảng giá.
+- Cột `DonGia`: add-in trả về **đơn giá** của dòng đó. Chữ này phải giống mã ở dòng 3 của bảng giá.
+
+<a id="buoc-3"></a>
+## Bước 3. Chọn vật tư cho từng dòng
+
+**Làm gì:** bấm vào ô `H9`, bấm **Gán mã**. Form hiện các mã của bảng giá kèm tên vật tư; kích đúp `thep`.
+
+![Chọn ô H9, kích đúp mã thep](HinhMaCot/33_GanMaDong.png)
+
+Làm tiếp: `H10` = `xm`, `H11` = `cat`, `H12` = `xm`.
+
+**Nếu form trống:** ô `H1` gõ sai tên sheet.
+
+<a id="buoc-4"></a>
+## Bước 4. Update sheet và đưa vào bảng
+
+**Làm gì:** bấm **Update sheet**.
+
+**Phải thấy:** cột `I` có đơn giá của từng vật tư.
+
+![Cột I có đơn giá lấy từ bảng giá](HinhMaCot/34_SauUpdate.png)
+
+**Làm gì:** gõ `=I9` vào ô `E9`, chép xuống `E12`.
+
+**Phải thấy:** cột Thành tiền có số, dòng đầu là `40.425.000` (hình đầu trang).
+
+**Nếu cột I trống:** mã ở cột `H` không có trong cột A của bảng giá, hoặc chữ `DonGia` ở `I3` khác chữ ở `E3` của bảng giá.
+
+<a id="buoc-5"></a>
+## Bước 5. Đổi giá và xem kết quả
+
+**Làm gì:** sang `BangGia`, đổi giá xi măng ở `E9` từ `1800` thành `1950`. Quay lại `DuTru`.
+
+**Phải thấy:** cả hai dòng xi măng đổi theo: `17.550.000` và `2.925.000`. Không cần Update lại, vì cột `I` là công thức.
+
+**Vậy là xong.** Mọi kiểu lấy dữ liệu khác đều theo cách này: dòng 1 ghi **lấy từ sheet nào**, dòng 3 ghi **lấy cột nào**, cột `MaDong` ghi **lấy dòng nào**. Biên bản lấy dòng đang chọn của danh mục thì xem [Liên kết Danh mục với Biên bản](HuongDanLienKetDanhMuc.md).
+
 ---
+
+# Tra cứu
+
+> Sheet trong hình dưới đây là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
 ## Danh sách mã
 
@@ -49,7 +152,7 @@
 | `NhatKys`, `NhatKyMayThietBi`, `NhanLucs`, `TenCVNKs`, `ViTriNKs` | Cột tổng hợp nhật ký / máy / nhân lực / tên việc / vị trí theo ngày, lọc theo phân loại | [8](#nhatkys) |
 | `NhatKy`, `PhanLoai1`, `PhanLoai2`, `NgayNK`, `BoNhatKy`, `ViTri`, `NghiLam`, `LoaiNghi`, `CanhBaoNghi`… | Nhật ký thi công, ngày nghỉ | [Tạo nhật ký](HuongDanNhatKy.md) |
 | `NhapMayThietBi` | Máy, thiết bị trong nhật ký | [Nhập máy, thiết bị](HuongDanNhapMay.md) |
-| `TenCV`, `BatDau`, `KetThuc`, `NhanCong`, `CaMay`… | Bảng tiến độ | [Tiến độ](HuongDanTienDo.md) |
+| `TenCV`, `BatDau`, `KetThuc`, `NhanCong`, `CaMay`, `NguonVon`, `SanLuong`, `GiaiNgan`… | Bảng tiến độ | [Tiến độ](HuongDanTienDo.md) |
 
 Bấm tên mục ở cột **Xem** để tới hướng dẫn của mã đó. Đọc xong bấm **↑ Về Danh sách mã** ở cuối mỗi mục, hoặc nút Back của trình duyệt (`Alt + ←`), để quay lại đây.
 
