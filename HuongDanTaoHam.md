@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn Tạo hàm, Tạo nhóm (bảng khối lượng / giá trị nhiều cấp)
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở form: tab **CBT.QCQS → nhóm Hồ sơ khối lượng → Tạo hàm, Tạo nhóm**.
 > Ví dụ trong trang dùng sheet mẫu `HopDong` (bảng giá hợp đồng) có trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**; chèn vào file bằng **Hồ sơ khối lượng → QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
@@ -207,3 +211,5 @@ Trong hình: chỉ đánh `1` ở 3 dòng chi tiết (khung xanh) → các dòng
 ---
 
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
