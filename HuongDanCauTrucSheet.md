@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Cấu trúc sheet và Update sheet
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Nút **Update sheet**: tab **CBT.QCQS → nhóm Sheet → Update sheet**.
 > Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
@@ -266,3 +270,5 @@ Update xong **không hiện thông báo**, trừ khi có **cảnh báo** (sheet 
 ---
 
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
