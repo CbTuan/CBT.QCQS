@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn Tính biểu thức (diễn giải khối lượng tự tính)
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Bật nút: tab **CBT.QCQS → nhóm Hồ sơ khối lượng → Tính biểu thức** (nút bật / tắt).
 > Ví dụ trong trang dùng một bảng dự toán: tên công việc ở cột **E**, đơn vị cột **F**, khối lượng cột **G**.
@@ -167,3 +171,5 @@ Add-in tự chọn cách chạy theo loại file, không hỏi:
 ---
 
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
