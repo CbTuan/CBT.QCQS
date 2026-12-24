@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn In biên bản hàng loạt (In nhiều sheet)
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Nút **In nhiều sheet**: tab **CBT.QCQS → nhóm Hồ sơ KCS**. Bấm khi đang ở **sheet danh mục** (vd `XD.List`).
 > Nên đọc trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) · [Mã cột](HuongDanMaCot.md) (Select, TenSheet, LocIn). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
@@ -200,3 +204,5 @@ Mở file PDF, xem kích thước trang (Adobe Reader: **File → Properties →
 | 21,59 × 27,94 cm (8,5 × 11 in) | Letter — tùy chọn trên vẫn đang bật, làm lại mục 8.2 |
 
 [↑ Về Mục lục](#mục-lục)
+
+</div>
