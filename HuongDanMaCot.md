@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn mã cột
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở trang này từ Excel: tab **CBT.QCQS → nhóm Sheet → Công cụ Sheet → Hướng dẫn mã cột**, hoặc nút **? Hướng dẫn mã** trên form **Gán mã** (mở thẳng mục của mã đang chọn).
 > Nên làm trước: [Cấu trúc sheet và Update sheet](HuongDanCauTrucSheet.md) · [Form Gán mã](HuongDanGanMa.md). Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
@@ -658,3 +662,5 @@ Nhờ vậy một sheet có nhiều cột tổng hợp cho từng loại hồ s�
 
 Xem thêm: [Form Gán mã](HuongDanGanMa.md) · [Cấu trúc sheet](HuongDanCauTrucSheet.md) · [Tạo hàm, Tạo nhóm](HuongDanTaoHam.md) · [Cao dòng và Hệ số](HuongDanCaoDong.md).
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
