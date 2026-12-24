@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn tạo nhật ký thi công bằng add-in CBT.QCQS
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Trang này dành cho người **mới làm lần đầu**. Đọc lần lượt từ trên xuống; mỗi bước có hình minh họa, ví dụ và kết quả mong đợi.
 > Các sheet mẫu trong hình có sẵn trong file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**, đặt cùng thư mục với add-in). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
@@ -557,3 +561,5 @@ Cuối cùng, ở `NK.List`: chèn thêm một cột cạnh các cột Nhật k�
 ---
 
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
