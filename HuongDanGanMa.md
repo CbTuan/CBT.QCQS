@@ -1,11 +1,24 @@
 # Hướng dẫn form Gán mã
 
 > Mở form: tab **CBT.QCQS → nhóm Sheet → Gán mã**.
-> Các sheet trong hình là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
----
+Add-in nhận ra dòng, cột nhờ các **mã** như `Title`, `TenCV`, `LocIn`. Mã gõ sai một chữ là không chạy. Form **Gán mã** liệt kê sẵn mã dùng được cho **đúng ô bạn đang chọn**; bạn chỉ kích đúp.
+
+Trang này dùng form để ghi mã cho một bảng khối lượng, rồi lọc ra riêng 3 dòng cần in:
+
+![Kết quả: chỉ còn 3 dòng cần in](HinhGanMa/24_LocIn1.png)
 
 ## Mục lục
+
+**Làm theo thứ tự:**
+
+- [Chuẩn bị](#chuan-bi)
+- [Bước 1. Gán mốc cho dòng](#buoc-1)
+- [Bước 2. Gán mã cho cột](#buoc-2)
+- [Bước 3. Đánh dấu dòng cần in](#buoc-3)
+- [Bước 4. Lọc các dòng cần in](#buoc-4)
+
+**Tra cứu:**
 
 - [1. Gán mã dùng để làm gì](#1-gán-mã-dùng-để-làm-gì)
 - [2. Cách dùng chung](#2-cách-dùng-chung)
@@ -16,7 +29,87 @@
 - [7. Lấy dữ liệu từ file khác](#7-lấy-dữ-liệu-từ-file-khác)
 - [8. Lỗi thường gặp](#8-lỗi-thường-gặp)
 
+<a id="chuan-bi"></a>
+## Chuẩn bị
+
+Làm [bước 1 và bước 2 của trang Cấu trúc sheet](HuongDanCauTrucSheet.md#buoc-1): gõ bảng khối lượng, bấm **Update sheet**, chọn **Yes**. Sau đó xóa chữ ở `A21`, `A22`.
+
+Bốn nút sẽ dùng, đều ở tab **CBT.QCQS**:
+
+| Nút | Nhóm |
+|---|---|
+| **Gán mã**, **Update sheet** | Sheet |
+| **Lọc in 1** | Điều hướng & lọc |
+| **Refresh** | Trên chính form Gán mã |
+
+Trong hình, **khung đỏ** là ô bạn gõ hoặc nút bạn bấm, **khung xanh** là chỗ add-in tự ghi.
+
+<a id="buoc-1"></a>
+## Bước 1. Gán mốc cho dòng
+
+**Làm gì:** bấm vào ô `A7` (dòng đầu của tiêu đề bảng), bấm **Gán mã**. Form hiện danh sách, **kích đúp** `Title`.
+
+![Chọn ô A7, kích đúp Title](HinhGanMa/21_GanTitle.png)
+
+Form không tự đóng. Bấm tiếp từng ô rồi kích đúp:
+
+| Bấm vào ô | Kích đúp |
+|---|---|
+| `A8` | `Filter` |
+| `A14` | `End` |
+| `A16` | `EndPrint` |
+
+**Phải thấy:** cột A có đủ `Start`, `Title`, `Filter`, `End`, `EndPrint`.
+
+**Nếu mã ghi nhầm chỗ:** form ghi vào ô **đang chọn trên sheet lúc bạn kích đúp**. Nhìn lại ô đang chọn trước khi kích đúp.
+
+<a id="buoc-2"></a>
+## Bước 2. Gán mã cho cột
+
+**Làm gì:** bấm vào ô `C3`, bấm **Refresh** trên form. Danh sách đổi sang mã cột; kích đúp `TenCV`.
+
+![Chọn ô C3, kích đúp TenCV](HinhGanMa/22_GanTenCV.png)
+
+Làm tiếp, các ô này cùng ở dòng 3 nên không cần Refresh:
+
+| Bấm vào ô | Kích đúp | Cột đó là |
+|---|---|---|
+| `B3` | `Start` | Cột đầu tiên được in |
+| `D3` | `DonVi` | Đơn vị |
+| `E3` | `KhoiLuong` (gần cuối danh sách) | Khối lượng |
+| `G3` | `LocIn` | Đánh dấu dòng cần in |
+
+Gõ thêm chữ `In` vào ô `G2` cho dễ nhớ, rồi bấm **Update sheet**.
+
+**Phải thấy:** nút lọc nằm ở dòng 8.
+
+> Quy tắc nhớ: đổi sang ô **khác loại** (từ cột A sang dòng 3, từ dòng 3 xuống vùng dữ liệu) thì bấm **Refresh**. Cùng loại thì không cần.
+
+<a id="buoc-3"></a>
+## Bước 3. Đánh dấu dòng cần in
+
+**Làm gì:** quét chọn 3 ô `G10:G12`, bấm **Refresh**, kích đúp số `1`.
+
+![Chọn 3 ô, kích đúp số 1](HinhGanMa/23_GanLocIn.png)
+
+**Phải thấy:** cả 3 ô cùng có số `1`. Một lần kích đúp ghi cho mọi ô đang chọn.
+
+<a id="buoc-4"></a>
+## Bước 4. Lọc các dòng cần in
+
+**Làm gì:** bấm **Lọc in 1**.
+
+**Phải thấy:** chỉ còn dòng 10, 11, 12 (hình đầu trang). Bấm **Lọc in 1** lần nữa thì mọi dòng hiện lại.
+
+**Nếu không thấy:** thông báo "Không tìm thấy ký hiệu LocIn tại dòng 3" nghĩa là ô `G3` chưa có mã `LocIn`.
+
+**Vậy là xong.** Với mọi mã khác, cách làm vẫn là: chọn ô → Gán mã → kích đúp. Không biết một mã dùng làm gì thì chọn mã đó trong danh sách, bấm **? Hướng dẫn mã** ở cuối form.
+
 ---
+
+# Tra cứu
+
+> Các sheet trong hình dưới đây là sheet mẫu của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
 
 ## 1. Gán mã dùng để làm gì
 
@@ -74,9 +167,9 @@ Form có 2 kiểu: **hẹp** (danh sách 1 cột mã) và **rộng** (khi lấy 
 |---|---|
 | Dòng 1 | `TenSheet` và `T-T-K` (`T-T-K` = ghi `TenSheet` / `TieuDe` / `KyHieu` vào 3 dòng đầu của cột đang chọn, để biến cột đó thành cột đầu mục) |
 | Dòng 2 / Dòng 3 | `TieuDe` / `KyHieu` |
-| Dưới dòng 3 | Các mốc: `Select`, `PhanLoai1`, `PhanLoai2`, `StartPrint`, `Start`, `Title`, `Filter`, `S-Const` / `Hide` / `E-Const`, `GiaTri`, `GTHD`, `GTPS`, `S-NC` / `E-NC`, `S-CM` / `E-CM`, `S-Nghi` / `E-Nghi`, `TenMayTB`, `DonViMayTB`, `End`, `End2`, `EndPrint` |
+| Dưới dòng 3 | Các mốc: `Select`, `PhanLoai1`, `PhanLoai2`, `StartPrint`, `Start`, `Title`, `Filter`, `S-Const` / `Hide` / `E-Const`, `GiaTri`, `GTHD`, `GTPS`, `S_NhanCong` / `E_NhanCong`, `S_CaMay` / `E_CaMay`, `T_` / `L_` / `E_` kèm `NguonVon`, `SanLuong`, `GiaiNgan`, `S-Nghi` / `E-Nghi`, `TenMayTB`, `DonViMayTB`, `End`, `End2`, `EndPrint` |
 
-![Gán mốc ở cột A](HinhNhatKy/13_GanMa_CotA.png)
+![Gán mốc ở cột A](HinhGanMa/21_GanTitle.png)
 
 ### Ở các cột khác — 3 dòng đầu
 
@@ -90,7 +183,7 @@ Form có 2 kiểu: **hẹp** (danh sách 1 cột mã) và **rộng** (khi lấy 
 
 ![Gán mã dòng 1 — chọn sheet nguồn](HinhNhatKy/14_GanMa_NKList_Dong1.png)
 
-![Gán mã dòng 3](HinhNhatKy/12_GanMa_Dong3.png)
+![Gán mã dòng 3](HinhGanMa/22_GanTenCV.png)
 
 ### Ở các cột khác — dưới dòng 3 (vùng dữ liệu)
 
