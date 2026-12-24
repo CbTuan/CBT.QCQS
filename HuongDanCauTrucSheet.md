@@ -1,12 +1,26 @@
 # Cấu trúc sheet và Update sheet
 
 > Nút **Update sheet**: tab **CBT.QCQS → nhóm Sheet → Update sheet**.
-> Sheet trong hình là sheet mẫu `HopDong` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [mục 1](#ten-sheet)).
 > Các hướng dẫn khác: [Mục lục hướng dẫn](MucLucHuongDan.md).
 
----
+Bạn có một bảng Excel bình thường. Muốn add-in lọc, in, tính trên bảng đó, bạn phải cho add-in biết **dòng nào là tiêu đề, dòng nào hết dữ liệu, cột nào là cột gì**. Trang này làm việc đó trên một bảng 5 dòng, mất khoảng 5 phút.
+
+Làm xong, nút lọc nằm đúng dòng, tiêu đề tự lặp lại ở mỗi trang in, còn ghi chú riêng của bạn không bị in ra:
+
+![Bên trái là sheet, bên phải là bản in](HinhCauTrucSheet/15_BanIn.png)
 
 ## Mục lục
+
+**Làm theo thứ tự:**
+
+- [Chuẩn bị](#chuan-bi)
+- [Bước 1. Gõ một bảng bình thường](#buoc-1)
+- [Bước 2. Cho add-in tạo khung mã](#buoc-2)
+- [Bước 3. Ghi mã cho dòng và cột](#buoc-3)
+- [Bước 4. Update lại và kiểm tra](#buoc-4)
+- [Bước 5. Thử ghi chú không in ra](#buoc-5)
+
+**Tra cứu:**
 
 - [1. Vì sao sheet cần cấu trúc](#1-vì-sao-sheet-cần-cấu-trúc)
 - [2. Các vùng của một sheet](#2-các-vùng-của-một-sheet)
@@ -17,7 +31,81 @@
 - [7. Tạo sheet mới có cấu trúc](#7-tạo-sheet-mới-có-cấu-trúc)
 - [8. Lỗi thường gặp](#8-lỗi-thường-gặp)
 
+<a id="chuan-bi"></a>
+## Chuẩn bị
+
+Mở một file Excel mới, trống. Bạn chỉ dùng một nút: **Update sheet**.
+
+Trong hình, **khung đỏ** là ô bạn gõ hoặc nút bạn bấm, **khung xanh** là chỗ add-in tự ghi.
+
+<a id="buoc-1"></a>
+## Bước 1. Gõ một bảng bình thường
+
+**Làm gì:** đổi tên sheet thành `KhoiLuong`, gõ bảng như hình, **đúng vị trí ô** (dòng 1 để trống). Dòng 5 gõ `'(1)`, `'(2)`… có dấu nháy đơn ở đầu để Excel không đổi thành số âm.
+
+![Bảng khối lượng gõ như bảng Excel thường](HinhCauTrucSheet/11_BangThuong.png)
+
+**Phải thấy:** một bảng bình thường, chưa có mã gì.
+
+<a id="buoc-2"></a>
+## Bước 2. Cho add-in tạo khung mã
+
+**Làm gì:** đứng ở sheet đó, bấm **Update sheet**. Add-in hỏi chèn thêm 1 cột và 3 dòng, bấm **Yes**.
+
+**Phải thấy:** cả bảng dịch sang phải 1 cột, xuống 3 dòng. Cột A có `TenSheet`, `TieuDe`, `KyHieu`, `Start`, và `End`, `EndPrint` ở phía dưới. Ô `F3` ghi `EndPrint`.
+
+![Sau khi bấm Update sheet lần đầu](HinhCauTrucSheet/12_SauUpdateLan1.png)
+
+`End` và `EndPrint` ở cột A đang nằm quá thấp vì add-in chưa biết bảng của bạn hết ở đâu. Bước 3 sẽ dời lại.
+
+<a id="buoc-3"></a>
+## Bước 3. Ghi mã cho dòng và cột
+
+**Làm gì:** xóa chữ ở hai ô `A21`, `A22`, rồi gõ vào các ô khung đỏ:
+
+![Các ô mã cần gõ](HinhCauTrucSheet/13_GhiMa.png)
+
+| Ô | Gõ | Để làm gì |
+|---|---|---|
+| `A7` | `Title` | Dòng **đầu** của tiêu đề bảng |
+| `A8` | `Filter` | Dòng **cuối** của tiêu đề; dữ liệu bắt đầu ngay dòng sau |
+| `A14` | `End` | Ngay dưới dòng dữ liệu cuối |
+| `A16` | `EndPrint` | Ngay dưới dòng in cuối (dòng "NGƯỜI LẬP") |
+| `B3` | `Start` | Cột đầu tiên được in |
+| `C3`, `D3`, `E3` | `TenCV`, `DonVi`, `KhoiLuong` | Mã của từng cột, không dấu |
+| `C2`, `D2`, `E2` | `Tên công việc`, `Đơn vị`, `Khối lượng` | Tên cột để bạn đọc |
+
+Ngại gõ sai thì chọn mã bằng form **Gán mã**: trang [Hướng dẫn Gán mã](HuongDanGanMa.md) làm tiếp đúng ví dụ này.
+
+<a id="buoc-4"></a>
+## Bước 4. Update lại và kiểm tra
+
+**Làm gì:** bấm **Update sheet** lần nữa.
+
+**Phải thấy:** các nút lọc nằm đúng ở dòng 8, dòng đánh số cột.
+
+![Nút lọc nằm ở dòng Filter](HinhCauTrucSheet/14_SauUpdateLan2.png)
+
+**Nếu không thấy:** nút lọc nằm ở dòng khác là do chữ `Filter` đặt sai dòng. Add-in lại hỏi chèn cột là do 3 ô `A1`, `A2`, `A3` bị sửa; bấm **No** rồi gõ lại đúng `TenSheet`, `TieuDe`, `KyHieu`.
+
+<a id="buoc-5"></a>
+## Bước 5. Thử ghi chú không in ra
+
+**Làm gì:** gõ vài ghi chú vào cột **G**, bên phải cột có chữ `EndPrint` (ví dụ `Đã nghiệm thu 05/03` ở `G9`). Bấm `Ctrl + P` để xem bản in.
+
+**Phải thấy:** bản in có tiêu đề, bảng và dòng "NGƯỜI LẬP". Không có cột A, 3 dòng đầu, và ghi chú ở cột G (hình đầu trang).
+
+**Vậy là xong.** Bảng này đã dùng được với các nút khác của add-in. Làm tiếp:
+
+- [Gán mã](HuongDanGanMa.md): chọn mã khỏi gõ, và lọc riêng các dòng cần in.
+- [Mã cột](HuongDanMaCot.md): lấy đơn giá từ sheet khác sang.
+- [Liên kết Danh mục với Biên bản](HuongDanLienKetDanhMuc.md): một mẫu biên bản dùng cho nhiều công việc.
+
 ---
+
+# Tra cứu
+
+> Sheet trong hình dưới đây là sheet mẫu `HopDong` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**).
 
 ## 1. Vì sao sheet cần cấu trúc
 
@@ -102,7 +190,7 @@ Mốc dòng ghi trong cột đầu mục, tại đúng dòng cần đánh dấu:
 
 **Mã dòng:** các dòng dữ liệu thường có mã ở cột đầu mục (`M0`, `M1`… hoặc công thức `="M"&ROW()`), các dòng thông tin có mã ngắn (`da` = dự án, `gt` = gói thầu, `hd` = hợp đồng…). Sheet khác dùng mã này để lấy đúng dòng (cột `MaDong`, dòng `Select`). Chép dòng có sẵn thì dòng mới tự có mã.
 
-Các mốc khác chỉ dùng cho chức năng riêng: `S-Const` / `Hide` / `E-Const` (Cao dòng), `S-NC` / `E-NC`, `S-CM` / `E-CM`, `S-Nghi` / `E-Nghi` (Tiến độ), `PhanLoai1` / `PhanLoai2` (Nhật ký)… — xem trang hướng dẫn của chức năng đó.
+Các mốc khác chỉ dùng cho chức năng riêng: `S-Const` / `Hide` / `E-Const` (Cao dòng), `S_` / `T_` / `L_` … `E_` kèm mã cột, `S-Nghi` / `E-Nghi` (Tiến độ), `PhanLoai1` / `PhanLoai2` (Nhật ký)… — xem trang hướng dẫn của chức năng đó.
 
 ---
 
@@ -151,7 +239,7 @@ Update xong **không hiện thông báo**, trừ khi có **cảnh báo** (sheet 
 
 **Cách nhanh nhất:** chèn sheet mẫu bằng menu **QC Form** / **QS Form** (đã đủ cấu trúc), rồi sửa nội dung.
 
-**Tự lập từ một bảng có sẵn:**
+**Tự lập từ một bảng có sẵn** (có hình từng bước ở [phần làm thử](#buoc-1)):
 
 1. Đứng ở sheet, bấm **Update sheet** → **Yes**: add-in chèn cột đầu mục + 3 dòng mã, ghi `Start`, `End`, `EndPrint`, cột `EndPrint`.
 2. Ở cột đầu mục: ghi `Title` tại dòng đầu tiêu đề bảng, `Filter` tại dòng đánh số cột (chọn ô → **Gán mã** → kích đúp mốc).
