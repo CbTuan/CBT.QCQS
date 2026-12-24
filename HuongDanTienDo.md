@@ -22,8 +22,8 @@ Trang này làm **một ví dụ từ đầu đến cuối** trên sheet mẫu c
 - [Bước 3. Tính ngày cho dòng tổng](#buoc-3)
 - [Bước 4. Tạo dòng năm, tháng, tuần, ngày](#buoc-4)
 - [Bước 5. Vẽ thanh công việc](#buoc-5)
-- [Bước 6. Vẽ biểu đồ nhân công, ca máy](#buoc-6)
-- [Bước 7. Thêm biểu đồ nguồn vốn](#buoc-7)
+- [Bước 6. Vẽ các biểu đồ có sẵn](#buoc-6)
+- [Bước 7. Thêm biểu đồ giải ngân](#buoc-7)
 - [Bước 8. Sửa số ngày và xem kết quả](#buoc-8)
 
 **Khi đã làm được:**
@@ -58,7 +58,9 @@ Form có 3 trang. Khi làm ví dụ, bạn dùng trang **Tạo tiến độ**, b
 
 **Làm gì:** bấm **Hồ sơ KCS → QC Form → Tiến độ**.
 
-**Phải thấy:** file có thêm sheet `TienDo.CBT`, trong đó có sẵn danh sách công việc của một chung cư và biểu đồ.
+**Phải thấy:** file có thêm sheet `TienDo.CBT`, trong đó có sẵn danh sách công việc của một chung cư và 4 biểu đồ: nhân công, ca máy, nguồn vốn, nguồn vốn lũy kế. Số liệu trong sheet là số ví dụ. Cuối sheet có phần hướng dẫn tóm tắt, không in ra.
+
+> **Sheet của bạn chỉ có biểu đồ nhân công và ca máy:** bạn đang dùng file biểu mẫu cũ. Tải lại ở **Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**, rồi chèn lại sheet.
 
 ![Sheet mẫu vừa chèn](HinhTienDo/30_TienDo_CauTruc.png)
 
@@ -120,21 +122,31 @@ Cột B để trống, vì đây là công việc chứ không phải dòng tổ
 **Nếu không thấy:** ngày ở cột G, H là chữ chứ không phải ngày thật (ngày thật nằm sát bên phải ô). Gõ lại `ngày/tháng/năm`.
 
 <a id="buoc-6"></a>
-## Bước 6. Vẽ biểu đồ nhân công, ca máy
+## Bước 6. Vẽ các biểu đồ có sẵn
 
-Cột `DA` là số nhân công **mỗi ngày**, cột `DB` là số ca máy **mỗi ngày** của từng công việc. Hai cột này nằm bên phải biểu đồ, không in ra.
+Bên phải biểu đồ có 3 cột số liệu, không in ra:
+
+| Cột | Bạn nhập | Đơn vị |
+|---|---|---|
+| `DA` Nhân công | Số người dùng **mỗi ngày** | người/ngày |
+| `DB` Ca máy | Số ca máy dùng **mỗi ngày** | ca/ngày |
+| `DC` Nguồn vốn | **Tổng** vốn của cả công việc | triệu đồng |
 
 **Làm gì:**
 
-1. Gõ `6` vào ô `DA16`: việc mới dùng 6 người mỗi ngày.
+1. Việc mới dùng 6 người mỗi ngày, vốn 200 triệu: gõ `6` vào ô `DA16`, gõ `200` vào ô `DC16`.
 2. Trên form, ô danh sách để **Tất cả**, bấm **Vẽ biểu đồ** (nút ④).
 
-**Phải thấy:** thông báo "Đã vẽ 2 biểu đồ". Dưới bảng, dòng ghi số `0` ở cột H là số nhân công tại ngày của từng cột: cột ngày 13/05 là `56`, gồm 50 người làm móng và 6 người của việc mới.
+**Phải thấy:** thông báo "Đã vẽ 4 biểu đồ", hai dòng nguồn vốn ghi `tổng biểu đồ 144.000 / 144.000 (khớp)`.
+
+Dưới bảng, dòng ghi số `0` ở cột H là giá trị của từng cột. Ở biểu đồ nhân công, cột ngày 13/05 là `56`, gồm 50 người làm móng và 6 người của việc mới.
 
 ![Biểu đồ nhân công](HinhTienDo/39_B6_NhanCong.png)
 
+![Biểu đồ nguồn vốn](HinhTienDo/42_B6_NguonVon.png)
+
 <a id="buoc-7"></a>
-## Bước 7. Thêm biểu đồ nguồn vốn
+## Bước 7. Thêm biểu đồ giải ngân
 
 Mỗi biểu đồ cần đúng 2 thứ: **một cột số liệu** và **một cặp mốc ở cột A** đánh dấu chỗ vẽ.
 
@@ -142,25 +154,25 @@ Mỗi biểu đồ cần đúng 2 thứ: **một cột số liệu** và **một
 
 **Làm gì:**
 
-1. Gõ `Nguồn vốn (triệu đồng)` vào ô `DC8`.
-2. Đang đứng ở cột `DC`, mở form → trang **Gán mã** → chọn `NguonVon` trong ô danh sách (①) → bấm **Gán mã** (②).
-3. Gõ vốn của từng việc: `DC19` = `9000`, `DC20` = `3000`, `DC21`, `DC22`, `DC23` = `1500`.
+1. Gõ `Giải ngân` vào ô `DD8`, gõ `triệu đồng` vào ô `DD2`.
+2. Đang đứng ở cột `DD`, mở form → trang **Gán mã** → chọn `GiaiNgan` trong ô danh sách (①) → bấm **Gán mã** (②).
+3. Gõ số giải ngân của từng việc: `DD19` = `12000`, `DD20` = `3000`, `DD21`, `DD22`, `DD23` = `2000`.
 
-**Phải thấy:** ô `DC3` có chữ `NguonVon`.
+**Phải thấy:** ô `DD3` có chữ `GiaiNgan`.
 
 ![Trang Gán mã, các nút dùng ở bước 7](HinhTienDo/40_B7_GanMa.png)
 
-![Cột số liệu nguồn vốn](HinhTienDo/41_B7_CotSoLieu.png)
+![Cột số liệu giải ngân](HinhTienDo/41_B7_CotSoLieu.png)
 
 ### 7.2. Chừa chỗ và ghi mốc
 
 **Làm gì:**
 
-1. Cột A có chữ `EndPrint` ở dòng **117**. Chọn dòng **117 đến 134** (18 dòng), kích phải → **Insert**.
-2. Bấm vào ô `E118`, trên form bấm nút **T_NguonVon** (③).
-3. Bấm vào ô `E133`, trên form bấm nút **E_NguonVon** (④).
+1. Cột A có chữ `EndPrint` ở dòng **153**. Chọn dòng **153 đến 170** (18 dòng), kích phải → **Insert**.
+2. Bấm vào ô `E154`, trên form bấm nút **T_GiaiNgan** (③).
+3. Bấm vào ô `E169`, trên form bấm nút **E_GiaiNgan** (④).
 
-**Phải thấy:** ô `A118` ghi `T_NguonVon`, ô `A133` ghi `E_NguonVon`.
+**Phải thấy:** ô `A154` ghi `T_GiaiNgan`, ô `A169` ghi `E_GiaiNgan`.
 
 Chữ `T_` nghĩa là số trong cột là **tổng** của cả công việc, add-in chia đều theo ngày. Nhân công dùng `S_` vì số trong cột là mức **mỗi ngày**. Muốn đường cộng dồn thì dùng `L_`. Xem [bảng so sánh](#bieu-do-tuy-chon).
 
@@ -168,13 +180,13 @@ Chữ `T_` nghĩa là số trong cột là **tổng** của cả công việc, a
 
 **Làm gì:** về trang **Tạo tiến độ**, bấm **Tạo tiêu đề thời gian…** (②) để có khung cho biểu đồ mới, rồi bấm **Vẽ biểu đồ** (④).
 
-**Phải thấy:** thông báo "Đã vẽ 3 biểu đồ", dòng cuối ghi `T_NguonVon: đã vẽ, tổng biểu đồ 16.500 / 16.500 (khớp)`.
+**Phải thấy:** thông báo "Đã vẽ 5 biểu đồ", dòng cuối ghi `T_GiaiNgan: đã vẽ, tổng biểu đồ 21.000 / 21.000 (khớp)`.
 
-![Biểu đồ nguồn vốn](HinhTienDo/42_B7_NguonVon.png)
+![Biểu đồ giải ngân](HinhTienDo/43_B7_GiaiNgan.png)
 
 **Nếu không thấy:**
 
-- Danh sách không có `T_NguonVon`: chữ sau `T_`, `E_` phải giống hệt mã ở dòng 3, hai mốc phải cách nhau trên 6 dòng và nằm dưới dòng `End`.
+- Danh sách không có `T_GiaiNgan`: chữ sau `T_`, `E_` phải giống hệt mã ở dòng 3, hai mốc phải cách nhau trên 6 dòng và nằm dưới dòng `End`.
 - Thông báo ghi `LỆCH`: có công việc nằm ngoài khoảng ngày của biểu đồ. Thêm cột hoặc tăng **Chênh ngày các cột**.
 
 <a id="buoc-8"></a>
@@ -184,7 +196,7 @@ Chữ `T_` nghĩa là số trong cột là **tổng** của cả công việc, a
 
 **Phải thấy:** thanh của phần móng dài ra, các tầng phía sau lùi lại, dòng II.1 đổi từ 312 thành **342 ngày**. Biểu đồ nhân công và nguồn vốn cũng đổi theo.
 
-![Đổi một số, cả bảng đổi theo](HinhTienDo/43_B8_DoiNgay.png)
+![Đổi một số, cả bảng đổi theo](HinhTienDo/44_B8_DoiNgay.png)
 
 **Vậy là xong.** Các tầng tự lùi vì trong sheet mẫu, ngày bắt đầu của tầng sau là công thức lấy ngày kết thúc của tầng trước.
 
@@ -195,7 +207,7 @@ Chữ `T_` nghĩa là số trong cột là **tổng** của cả công việc, a
 
 1. Chèn một sheet mẫu mới, đổi tên sheet tùy ý.
 2. Xóa bớt dòng công việc: chọn cả dòng rồi **Delete**. Giữ dòng 13 (tổng tiến độ), giữ vài dòng bên dưới và dòng trống ngay trên `End`. Cần thêm dòng thì chèn vào **giữa** các dòng công việc.
-3. Xóa nội dung cũ ở các dòng giữ lại, kể cả cột Cấp, STT, nhân công, ca máy. Gõ công việc của bạn. Dòng tổng ghi cấp `2`, `3`…; dòng công việc để trống cột Cấp.
+3. Xóa nội dung cũ ở các dòng giữ lại, kể cả cột Cấp, STT, nhân công, ca máy, nguồn vốn. Gõ công việc của bạn. Dòng tổng ghi cấp `2`, `3`…; dòng công việc để trống cột Cấp.
 4. Mở form, đặt **ngày bắt đầu** và **chênh ngày**, rồi bấm lần lượt ① ② ③ ④.
 5. Bấm **Update sheet** để đặt lại vùng in.
 
@@ -250,6 +262,7 @@ Mã **in đậm** là bắt buộc (form tô xanh trên trang Gán mã).
 | **`SBieuDo`**, **`EBieuDo`** | Cột đầu / cột cuối vùng biểu đồ | Muốn kéo dài thời gian: chèn thêm cột vào giữa, giữ 2 mã ở 2 đầu |
 | **`EndPrint`** | Cột ngay sau cột in cuối | Các cột sau đó (nhân công, ca máy, kế hoạch…) không in |
 | `NhanCong`, `CaMay` | Số nhân công / số ca máy **mỗi ngày** của công việc (ô chỉ ghi số). Không vào nhật ký; muốn ghi nhân lực vào nhật ký dùng cột `NhanLuc` — xem [Nhật ký mục 6.6](HuongDanNhatKy.md#66-nhân-lực-cột-nhanluc) | Chỉ cần khi vẽ biểu đồ nhân công / ca máy |
+| `NguonVon`, `SanLuong`, `GiaiNgan` | **Tổng** vốn / sản lượng / giải ngân của công việc | Chỉ cần khi vẽ biểu đồ tương ứng, xem [mục 3.1](#bieu-do-tuy-chon) |
 
 ### 1.2. Mã dòng (cột đầu mục)
 
@@ -260,15 +273,17 @@ Mã **in đậm** là bắt buộc (form tô xanh trên trang Gán mã).
 | **`End`** | Dòng ngay sau công việc cuối | Phải có ít nhất 1 dòng công việc giữa Filter và End |
 | **`EndPrint`** | Dòng ngay sau dòng in cuối | |
 | `S_<mã>` / `T_<mã>` / `L_<mã>` … `E_<mã>` | Vùng biểu đồ nhân công, ca máy, nguồn vốn… | Cách nhau > 6 dòng; số dòng = số bậc trục đứng. Xem [mục 3.1](#bieu-do-tuy-chon) |
-| `S-Nghi` … `E-Nghi` | Danh sách ngày lễ, ngày nghỉ | Ngày ghi ở **chính cột Bắt đầu / Kết thúc** (bảng ③ hình dưới) |
+| `S-Nghi` … `E-Nghi` | Danh sách ngày lễ, ngày nghỉ | Ngày ghi ở **chính cột Bắt đầu / Kết thúc** (vùng ⑤ hình dưới) |
 
-![Phần dưới sheet: biểu đồ nhân công, ca máy, ngày nghỉ](HinhTienDo/31_TienDo_CauTruc2.png)
+![Phần dưới sheet: 4 biểu đồ và ngày nghỉ](HinhTienDo/31_TienDo_CauTruc2.png)
 
 | Số | Vùng | Nội dung |
 |---|---|---|
 | ① | `S_NhanCong` … `E_NhanCong` | Biểu đồ nhân công: trục đứng tự chia theo giá trị lớn nhất; dòng `0` là tổng nhân công từng cột thời gian |
 | ② | `S_CaMay` … `E_CaMay` | Biểu đồ ca máy, cùng cách |
-| ③ | `S-Nghi` … `E-Nghi` | Tên ngày lễ, số ngày, từ ngày, đến ngày — dùng để tô màu cột ngày nghỉ ([mục 4](#thiet-lap)) |
+| ③ | `T_NguonVon` … `E_NguonVon` | Biểu đồ nguồn vốn: vốn của từng cột thời gian |
+| ④ | `L_NguonVon` … `E_NguonVon` | Nguồn vốn lũy kế: cộng dồn từ đầu, dùng chung cột số liệu với biểu đồ ③ |
+| ⑤ | `S-Nghi` … `E-Nghi` | Tên ngày lễ, số ngày, từ ngày, đến ngày — dùng để tô màu cột ngày nghỉ ([mục 4](#thiet-lap)) |
 
 ---
 
@@ -293,7 +308,7 @@ Dùng khi tự lập sheet tiến độ hoặc sửa sheet có sẵn: **chọn 1
 
 ![Trang Tạo tiến độ](HinhTienDo/34_Form_TaoTienDo.png)
 
-Khi mở, form tự đọc sheet: ngày bắt đầu biểu đồ, chênh ngày các cột, cột vùng biểu đồ (`I:CY`), dòng vùng các biểu đồ cột (`84:114`). Sửa mã trên sheet xong thì bấm **Refresh** để form đọc lại.
+Khi mở, form tự đọc sheet: ngày bắt đầu biểu đồ, chênh ngày các cột, cột vùng biểu đồ (`I:CY`), dòng vùng các biểu đồ cột (`85:151`). Sửa mã trên sheet xong thì bấm **Refresh** để form đọc lại.
 
 **Tạo MIN, MAX.** Mọi dòng có số cấp nhận công thức:
 - cột Bắt đầu = ngày **nhỏ nhất** (bỏ ô trống) của các dòng con,
