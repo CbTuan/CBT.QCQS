@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn Cao dòng và ô Hệ số
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Nút **Cao dòng** và ô **Hệ số**: tab **CBT.QCQS → nhóm Hồ sơ KCS** (cột đầu tiên).
 > Sheet trong hình là sheet mẫu `XD.PYC` của file `AddinQSQCCBTKemTheo.xls` (tab **CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ → Tải QC/QS Form**). Tên sheet chỉ là ví dụ, bạn đặt tên tùy ý (xem [Cấu trúc sheet mục 1](HuongDanCauTrucSheet.md#ten-sheet)).
@@ -124,3 +128,5 @@ Khi nội dung dài hơn mức chuẩn, add-in chỉ co các dòng **ngay trên 
 ---
 
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
