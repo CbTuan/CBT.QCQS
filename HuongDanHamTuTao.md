@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn hàm tự tạo (TT…)
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Nút mở trang này: tab **CBT.QCQS → nhóm Hồ sơ KCS → Công cụ KCS → Hướng dẫn hàm tự tạo**.
 > Gán hàm bằng form (chọn hàm, kích đúp lấy ô / vùng, xem trước kết quả): **Công cụ KCS → Gán hàm tự tạo** — xem [Form Gán hàm tự tạo](#form-gán-hàm-tự-tạo).
@@ -259,3 +263,5 @@ Các hàm này dùng trong bộ sheet nhật ký mẫu (tải bằng **Hỗ tr�
 | Mở file hỏi **Update links** / **Security Warning** về liên kết ngoài | Bấm **Update link hàm tự tạo** để xóa đường dẫn add-in cũ trong công thức, lưu file |
 | Kết quả xuống dòng nhưng ô chỉ hiện 1 dòng | Bật **Wrap Text** cho ô, bấm **Cao dòng** |
 | Gửi file cho người không cài add-in, công thức vẫn chạy nhưng bị cảnh báo macro | Bình thường: hàm nằm trong file dạng macro. Người nhận bấm **Enable Content** |
+
+</div>
