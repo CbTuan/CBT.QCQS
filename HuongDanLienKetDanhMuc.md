@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn liên kết Danh mục với Biên bản
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở trang này trong Excel: tab **CBT.QCQS → Công cụ KCS → Hướng dẫn liên kết Danh mục với Biên bản**.
 
@@ -279,3 +283,5 @@ Dòng cuối của thông báo cho biết **sheet nào** thiếu dòng `Select` 
 | Không tới được dòng mới thêm | Dòng nằm dưới `End`, hoặc chưa có mã ở cột A | Đưa dòng lên trên `End`, chép mã `="M"&ROW()` |
 
 [↑ Về Mục lục](#mục-lục)
+
+</div>
