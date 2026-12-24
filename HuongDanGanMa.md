@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn form Gán mã
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở form: tab **CBT.QCQS → nhóm Sheet → Gán mã**.
 
@@ -288,3 +292,5 @@ Sheet nguồn có thể nằm ở **file khác**:
 
 Xem thêm: [Hướng dẫn tạo nhật ký](HuongDanNhatKy.md) · [Hướng dẫn Tạo hàm, Tạo nhóm](HuongDanTaoHam.md).
 Video hướng dẫn: nút **Youtube**; hỏi đáp: nhóm **Zalo** (tab CBT.QCQS → Phần mềm và hỗ trợ → Hỗ trợ).
+
+</div>
