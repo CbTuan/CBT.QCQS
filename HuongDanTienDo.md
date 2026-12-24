@@ -1,4 +1,8 @@
+<div lang="vi">
+
 # Hướng dẫn lập bảng tiến độ (form Tiến độ)
+
+> **Chữ trên trang bị đổi lạ** (vd "bản in" thành "bản trong")? Trình duyệt đang **tự dịch** trang: bấm biểu tượng dịch ở thanh địa chỉ → **Hiện bản gốc**, chọn **Không bao giờ dịch trang web này**, rồi tải lại trang (`Ctrl + F5`).
 
 > Mở form: tab **CBT.QCQS → nhóm Hồ sơ KCS → Tiến độ**.
 
@@ -385,3 +389,5 @@ Mọi biểu đồ cột dùng chung một cách khai báo: **một cột số l
 - Thanh không hiện ở một số tháng: vùng biểu đồ ngắn hơn thời gian thi công — chèn thêm cột trước cột `EBieuDo`, rồi **Tạo tiêu đề** và vẽ lại.
 - Ngày trong sheet phải là **ngày thật** của Excel (căn phải), không phải chữ.
 - Sau khi đổi màu ở trang Thiết lập, bấm **Màu, cỡ vẽ biểu đồ** (vùng biểu đồ) hoặc **Màu nền / Màu chữ** (vùng bảng tính) để áp vào sheet; **Lưu màu** để giữ cho lần sau.
+
+</div>
